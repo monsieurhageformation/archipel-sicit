@@ -138,7 +138,7 @@ body.race .mission-hud{display:none}
 </aside>
 </div>
 
-<footer><span>SI-CIT · SECONDE · VERSION 3.3</span><span>Modèles simplifiés · progression sur cet appareil · aucun compte élève</span></footer>
+<footer><span>SI-CIT · SECONDE · VERSION 3.4</span><span>Modèles simplifiés · progression sur cet appareil · aucun compte élève</span></footer>
 </main>
 <dialog id="modal"><div id="modal-content"></div><form method="dialog"><button class="primary">Fermer</button></form></dialog>
 <script>window.portAssets={};function loadAsset(path,mime,base64){const binary=atob(base64),data=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);window.portAssets[path]=URL.createObjectURL(new Blob([data],{type:mime}));}
@@ -751,9 +751,21 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
   varying vec2 p; void main(){p=position.xz; gl_Position=worldViewProjection*vec4(position,1.);}
  `;
  B.Effect.ShadersStore.coastalPixelShader=`
- precision highp float; varying vec2 p; uniform float clock; uniform vec3 eye;
- float wave(vec2 q,float t){return sin(q.x*.62+q.y*1.05+t*.7)*.36+sin(q.x*1.3-q.y*.42-t)*.24+sin(dot(q,vec2(2.4,1.8))+t*1.4)*.11+sin(dot(q,vec2(-4.3,1.6))-t*1.25)*.065;}
- void main(){float w=wave(p,clock);vec3 n=normalize(vec3((wave(p-vec2(.12,0.),clock)-w)*.35,1.,(wave(p-vec2(0.,.12),clock)-w)*.35));
+ precision highp float; varying vec2 p; uniform float clock; uniform vec3 eye; uniform vec2 breeze;
+ // Four directions plus a short ripple. A slowly varying breeze changes their
+ // phase and strength, and spatial offsets keep nearby areas out of step.
+ void main(){
+  vec4 a=vec4(p.x*.62+p.y*1.05+clock*.7, p.x*1.3-p.y*.42-clock,
+             dot(p,vec2(2.4,1.8))+clock*1.4, dot(p,vec2(-4.3,1.6))-clock*1.25);
+  a.z+=breeze.x*.85; a.w+=breeze.y*.65;
+  vec4 h=vec4(.36,.24,.11*(1.+breeze.y*.35),.065*(1.+breeze.x*.30));
+  vec2 k=vec2(3.2,-4.6);
+  float r=dot(p,k)+clock*1.12+breeze.x*.95+sin(dot(p,vec2(.17,.24)))*.65;
+  float rh=.032*(1.+breeze.y*.45);
+  float w=dot(h,sin(a))+rh*sin(r);
+  vec4 d=h*cos(a);
+  vec2 slope=vec2(dot(d,vec4(.62,1.3,2.4,-4.3)),dot(d,vec4(1.05,-.42,1.8,1.6)))+rh*cos(r)*k;
+  vec3 n=normalize(vec3(-slope.x*.042,1.,-slope.y*.042));
  vec3 v=normalize(eye-vec3(p.x,-1.42,p.y));float f=pow(1.-clamp(dot(v,n),0.,1.),3.);
  float glint=pow(max(0.,dot(n,normalize(vec3(-.57,.54,-.54)+v))),58.);
  float near=1.-smoothstep(15.,52.,length(p));
@@ -762,7 +774,7 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
  float haze=smoothstep(40.,160.,distance(eye,vec3(p.x,0.,p.y)));sea=mix(sea,vec3(.63,.73,.75),haze);gl_FragColor=vec4(sea,1.);}
  `;
  const water=B.MeshBuilder.CreateGround('Mer', {width:380,height:380,subdivisions:1},scene);water.position.y=-1.42;
- const waterMat=new B.ShaderMaterial('Eau côtière',scene,{vertex:"coastal",fragment:"coastal"},{attributes:["position"],uniforms:["worldViewProjection","clock","eye"]});water.material=waterMat;water.isPickable=false;
+ const waterMat=new B.ShaderMaterial('Eau côtière',scene,{vertex:"coastal",fragment:"coastal"},{attributes:["position"],uniforms:["worldViewProjection","clock","eye","breeze"]});water.material=waterMat;water.isPickable=false;
  const shadow=new B.ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.bias=.0013;shadow.normalBias=.018;sun.shadowMinZ=2;sun.shadowMaxZ=135;sun.autoCalcShadowZBounds=true;
  function mat(n,hex){const m=new B.StandardMaterial(n,scene);m.diffuseColor=color(hex);return m}
  const yellow=mat('laiton peint','#e0a743'), ivory=mat('ivoire','#d8ddd0'),dark=mat('ardoise','#273c41'),metal=mat('acier','#5a7584');
@@ -794,6 +806,16 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
  const keys=new Set(), legal=new Set(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d','z','q']);
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Smooth random gusts, not frame-by-frame jitter; do not touch the terrain or controls.
+ const newGust=(duration)=>({elapsed:0,duration,from:0,to:Math.random()*2-1});
+ const gusts=[newGust(3.4),newGust(5.2)], breeze=new B.Vector2();
+ let waterTime=0;
+ function gust(g,dt){
+   g.elapsed+=dt;
+   if(g.elapsed>=g.duration){g.elapsed-=g.duration;g.duration=3+Math.random()*3;g.from=g.to;g.to=Math.random()*2-1}
+   const x=g.elapsed/g.duration;
+   return g.from+(g.to-g.from)*x*x*(3-2*x);
+ }
  const cameraRig={yaw:Math.atan2(24,31),pitch:0,zoom:1,pivot:null};
  let race=false,destination=null,route=[],active=-1,t0=0,cursor=0,done=false;
  let bench=false,nearby=null,pointer=null,fall=0,flash=0,colliders=[],grounds=[],bridges=[],guideActive=false;
@@ -1067,7 +1089,8 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
  },changeView(){opts.immersive=!opts.immersive;opts.home=!opts.immersive;cameraRig.zoom=1;return opts.immersive}};refresh();
  engine.runRenderLoop(()=>{
    const dt=Math.min(.06,engine.getDeltaTime()/1000),time=performance.now()/1000;
-   waterMat.setFloat('clock',reduced?0:time);waterMat.setVector3('eye',camera.position);
+   if(!reduced){waterTime+=dt;breeze.set(gust(gusts[0],dt),gust(gusts[1],dt))}
+   waterMat.setFloat('clock',waterTime).setVector2('breeze',breeze).setVector3('eye',camera.position);
    const obj=race?boat:rover;
    const move=V(0,0,0);
    if(!bench&&!fall){
