@@ -1,0 +1,73 @@
+# Archipel SI-CIT · Les feux du port
+
+Jeu d’ingénierie en trois dimensions pour une **classe de seconde**, sans compte,
+sans collecte d’identités et sans lecture audio automatique. Huit ateliers
+autour de la remise en service d’un port. Conception originale, dans la continuité
+de l’[Archipel des ingénieurs](https://monsieurhage.github.io/option-si_cit/archipel/).
+Aucun élément de Zelda n’est reproduit.
+
+## Jouer localement ou publier
+
+- **Prévisualiser** depuis la racine du dossier : `python -m http.server 8210 --directory site`
+  puis ouvrir `http://localhost:8210/`. On peut aussi utiliser la page autonome si elle est fournie.
+  La version en dossier attend un serveur HTTP pour l’accès aux GLB.
+- **GitHub Pages** : publier le contenu de `site/` à la racine de la branche
+  de publication d’un nouveau dépôt, ou placer ces fichiers dans `docs/` sur
+  la branche principale et choisir cette branche et ce dossier dans **Settings → Pages**.
+  Tous les chemins sont relatifs. Inclure le fichier vide `.nojekyll`.
+- **Navigateurs** : WebGL2 recommandé pour la 3D. Si la vue n’est pas disponible,
+  le plan et les huit ateliers restent accessibles. La régate requiert la 3D.
+  Tester sur le matériel des élèves avant diffusion.
+- **Édition** : les modèles sources (.blend), textures et générateurs Blender
+  se trouvent dans `art/`. Le jeu charge les exports GLB de `site/assets/`.
+  Le moteur Babylon.js et son chargeur sont fournis, sans dépendance de réseau à l’exécution publiée.
+
+## Mise en œuvre en classe
+
+- **Entrée** : tout élève peut ouvrir l’atelier indiqué dans le plan, sans contrôler un avatar.
+- **Mission découverte** : faire une prédiction courte, tester un montage initial puis conserver
+  un meilleur montage. Les données et appareils sont des modèles pédagogiques, pas des mesures
+  effectuées sur du matériel réel.
+- **Organisation** : huit ateliers d’environ 8–15 min selon l’accompagnement, plus mise en commun.
+  Exemple : une première séance de 90 min pour quatre ateliers et la discussion des erreurs,
+  puis une seconde pour quatre ateliers, passation et transfert. Le jeu ne remplace pas
+  l’ensemble de la progression annuelle de 24 séances.
+- **Aides** : plan ordonné, objectif visible, consigne en plusieurs étapes, deux indices sans pénalité,
+  accès direct et fiches intégrées. Vidéos sous-titrées et transcription de chaque capsule.
+- **Validation** : la machine valide que chaque situation passe avec le **même montage**.
+  L’explication de l’élève n’est **pas corrigée automatiquement**. Proposer de comparer deux
+  carnets : le constat est-il exact ? La preuve est-elle pertinente ? Le lien avec le choix est-il expliqué ?
+- **Évaluation de transfert** : dans un hameau, l’éclairage doit durer **10 h** et le minimum est
+  **12 lx**. Les trois puissances/éclairements sont ceux de l’atelier 2. Packs pleins 40/56/72 Wh.
+  Demander un choix, son calcul et une limite du modèle. Repère attendu : 6 W → 60 Wh et 12 lx,
+  pack 72 Wh ; l’autonomie réelle dépend d’autres paramètres. Évaluer séparément mesures,
+  argumentation et limites. La réussite du jeu ne démontre pas à elle seule une progression.
+- **Traces** : `Carnet → Exporter mon carnet`. Le JSON rassemble jusqu’à 30 essais par atelier,
+  compte les aides ouvertes et conserve le montage validé et sa justification. La progression
+  est mémorisée dans le navigateur, pas envoyée à l’enseignant. Utiliser un canal scolaire
+  prévu pour récupérer le carnet ; éviter les noms dans les réponses et ne rien publier.
+- **Récompense** : une régate à huit balises, sans question ni panneau de cours. Le temps de jeu
+  n’entre pas dans l’évaluation.
+
+## Correspondance avec les huit modules
+
+| Module | Tâche et preuve observable |
+|---|---|
+| Analyse des systèmes | Distinguer et assembler chemins d’énergie et d’information (jour/nuit). |
+| Énergie et puissance | Dimensionner lampe et batterie sur deux scénarios de charge. |
+| Électricité | Vérifier un circuit parallèle à 12 V en isolant une branche. |
+| Mesures et capteurs | Comparer un luxmètre à une référence, dans trois conditions. |
+| Modélisation et simulation | Tester rigidité et masse avec deux charges ; discuter des limites. |
+| Algorithmique et programmation | Composer condition et actions ; tester 24, 25, 26 lx. |
+| Innovation et design | Arbitrer entre fermeture, protection, réparabilité et coût. |
+| Communication et organisation | Planifier la réception, traiter un incident, argumenter une passation. |
+
+Références : [programme officiel SI et CIT de seconde](https://eduscol.education.gouv.fr/sites/default/files/document/spe570annexe1062531pdf-84504.pdf) ;
+huit modules du cahier des charges du dossier annuel SI_CIT_Seconde_2026-2027.
+L’archive originale n’est pas incorporée au projet.
+
+## Crédits
+
+Décor, matériaux, écrans d’atelier, illustrations et capsules originaux. Les annonces
+de licence du moteur sont dans `site/assets/vendor/`, les détails des médias dans
+`site/assets/media/CREDITS.txt`. Aucun compte ou fichier interne d’établissement.
