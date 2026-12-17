@@ -112,3 +112,13 @@ disponibles dans l’export du carnet. Les postes déjà obtenus en V2 ne sont p
 retirés ; pour repasser le nouveau contrôle, ouvrir le poste et choisir
 **Refaire le contrôle**. Le résultat corrigé n’est pas une note : pour vérifier
 le transfert sans aide, donner une situation courte non encore rencontrée.
+
+### Version 3.1 : déplacer les pièces qui changent l’essai
+
+Quatre postes ont un banc de montage illustré : **phare** (câble, relais et
+commande), **autonomie** (lampe et batterie), **distribution électrique** (platine
+et disjoncteur) et **balise** (coque et fermeture). Déposer une pièce modifie la
+configuration qui sera réellement testée. Un mauvais support ne change pas le
+montage. On peut également choisir une pièce, puis sélectionner son support
+au clavier ou au toucher. Le carnet garde la liste des assemblages essayés.
+Les activités de classement conceptuel et les QCM restent distincts.

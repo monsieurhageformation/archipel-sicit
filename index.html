@@ -90,6 +90,28 @@ body.race .mission-hud{display:none}
 .quiz-answer span{border:1px solid #91b9ae;border-radius:5px;flex:none;color:var(--mint);padding:2px 6px}
 .quiz-answer[aria-pressed=true]{background:#47604b;border-color:#ffdb91;color:#fff4d8}
 @media(max-width:450px){.bench-foot span{display:none}.bench-foot{justify-content:flex-end}.tile-bank,.drop-bank{grid-template-columns:repeat(auto-fit,minmax(94px,1fr))}}
+
+/* V3.1 : pièces de rechange manipulables sur un vrai banc simulé. */
+.hardware{display:grid;gap:6px;border:1px solid #5b807d;border-radius:9px;background:linear-gradient(160deg,#203f46,#102731 70%);padding:7px}
+.hardware-head b{font-size:.87rem;color:#ffe9b6}
+.hardware-head p{font-size:.73rem;color:#d4e7de;margin:1px 0}
+.socket-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.socket-board .socket{border:1px dashed #85b7a4;padding:5px 4px;display:grid;align-content:space-between;gap:3px;min-height:84px;min-width:0;background:#0d252c;text-align:center}
+.socket strong{color:#edf3df;overflow-wrap:anywhere;line-height:1.04}
+.socket-connect{font-size:.62rem;color:#b1d0c6;line-height:1.02}
+.socket-piece{display:flex;align-items:center;justify-content:center;gap:3px;color:#ffdd97;line-height:1.12;font-size:.67rem;padding:3px;border-radius:5px;background:#1a3b42;min-height:28px}
+.socket-piece svg{height:25px;width:28px;flex-shrink:0}
+.socket-empty{font-size:1.11rem;color:var(--mint)}
+.socket-board .socket.drag-hover,.socket-board .socket:hover{background:#294f45;border-color:#ffc878}
+.stock{display:grid;gap:4px}
+.stock fieldset{margin:0;border:1px solid #496967;border-radius:6px;min-width:0;padding:3px 4px 4px}
+.stock legend{font-size:.63rem;color:#c4e7d8;margin-left:4px}
+.stock-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.stock-rack .part{font-size:.66rem;line-height:1.05;padding:3px 1px;display:grid;place-items:center;gap:0;min-height:46px;color:#ffe8b7;background:linear-gradient(#2c5055,#173943);border-color:#628c83;cursor:grab;overflow-wrap:anywhere}
+.part svg{width:37px;height:29px;pointer-events:none}
+.part span{pointer-events:none}
+.part[aria-pressed=true]{border-color:#ffe8a5;background:#4b604b}
+.hardware-note{min-height:1em;font-size:.73rem!important;color:var(--mint)}
 </style></head>
 <body>
 <a class="skip" href="#main">Aller au jeu</a>
@@ -112,7 +134,7 @@ body.race .mission-hud{display:none}
 </aside>
 </div>
 
-<footer><span>SI-CIT · SECONDE · VERSION 3</span><span>Modèles simplifiés · progression sur cet appareil · aucun compte élève</span></footer>
+<footer><span>SI-CIT · SECONDE · VERSION 3.1</span><span>Modèles simplifiés · progression sur cet appareil · aucun compte élève</span></footer>
 </main>
 <dialog id="modal"><div id="modal-content"></div><form method="dialog"><button class="primary">Fermer</button></form></dialog>
 <script>window.portAssets={};function loadAsset(path,mime,base64){const binary=atob(base64),data=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);window.portAssets[path]=URL.createObjectURL(new Blob([data],{type:mime}));}
@@ -396,6 +418,91 @@ function wireQuiz(i,s){
 
 </script><script>
 "use strict";
+// Part images intentionally expose the engineering feature that changes the simulation.
+const hardware={
+ 0:{title:"Platine du phare",slots:[
+  {key:"e",name:"Ligne de puissance",fixed:"Batterie → [module] → LED",parts:[["Câble direct","wire"],["Relais","relay"],["Capteur comme source","sensor"]]},
+  {key:"i",name:"Ligne de commande",fixed:"Mesurer → décider → commander",parts:[["Relais vers capteur","wire"],["Capteur + carte","board"],["Carte vers batterie","battery"]]}
+ ]},
+ 1:{title:"Banc d’autonomie",slots:[
+  {key:"led",name:"Support de lampe",fixed:"Luminaire du quai",parts:[["LED 4 W","bulb"],["LED 6 W","bulb"],["LED 10 W","bulb"]]},
+  {key:"pack",name:"Tiroir d’alimentation",fixed:"Réserve de la nuit",parts:[["Pack 40 Wh","battery"],["Pack 56 Wh","battery"],["Pack 72 Wh","battery"]]}
+ ]},
+ 2:{title:"Tableau de distribution",slots:[
+  {key:"c",name:"Platine de distribution",fixed:"Alimentation 12 V → appareils",parts:[["Rail série","series"],["Rail parallèle","parallel"],["Rail lampe seule","wire"]]},
+  {key:"p",name:"Protection du départ",fixed:"Limite de courant source",parts:[["Disjoncteur 1 A","breaker"],["Disjoncteur 1,5 A","breaker"],["Disjoncteur 2,5 A","breaker"]]}
+ ]},
+ 6:{title:"Établi de la balise",slots:[
+  {key:"mat",name:"Coque",fixed:"Enveloppe exposée aux embruns",parts:[["Bois nu","wood"],["Aluminium traité","metal"],["Polymère recyclé étanche","shell"]]},
+  {key:"fix",name:"Fermeture",fixed:"Accès au joint à remplacer",parts:[["Collage","glue"],["Clips","clip"],["Vis captives + joint","screw"]]}
+ ]}
+};
+const drawings={
+ wire:'<path d="M7 35h10q5 0 5-6V17q0-5 5-5h10q5 0 5 5v12q0 6 5 6h10"/><circle cx="7" cy="35" r="3"/><circle cx="57" cy="35" r="3"/>',
+ relay:'<rect x="12" y="12" width="40" height="28" rx="4"/><path d="M18 29h8m12 0h8M26 29l11-8m-19 19v5m28-5v5"/><circle cx="27" cy="29" r="1"/><circle cx="38" cy="29" r="1"/>',
+ sensor:'<rect x="18" y="15" width="28" height="29" rx="4"/><circle cx="32" cy="28" r="7"/><path d="M32 6v5m-13-3l3 5m23-5l-3 5m-15 31v4m10-4v4"/>',
+ board:'<rect x="11" y="10" width="42" height="33" rx="4"/><rect x="23" y="18" width="18" height="17" rx="2"/><path d="M17 21h6m-6 10h6m18-10h6m-6 10h6m-19-13v-4m8 4v-4m-8 21v4m8-4v4"/>',
+ bulb:'<path d="M24 33c0-5-7-7-7-15a15 15 0 0130 0c0 8-7 10-7 15v4H24zM25 42h14m-11 5h8"/><path d="M27 27l5-6 5 6"/>',
+ battery:'<rect x="9" y="15" width="45" height="25" rx="3"/><path d="M54 23h5v9h-5M20 22v11m-5-5h10m14 0h10"/>',
+ series:'<path d="M8 18h48v24H8V18z"/><circle cx="23" cy="18" r="6" fill="#143039"/><circle cx="42" cy="18" r="6" fill="#143039"/><path d="M28 42h8M32 38v8"/>',
+ parallel:'<path d="M12 14h42v27H12V14zM4 20v16m0-16h8m-8 16h8"/><circle cx="34" cy="14" r="5" fill="#143039"/><circle cx="34" cy="41" r="5" fill="#143039"/>',
+ breaker:'<rect x="19" y="9" width="26" height="36" rx="4"/><path d="M24 15h16m-16 23h16"/><rect x="26" y="20" width="12" height="12" rx="2"/><path d="M32 4v5m0 36v5"/>',
+ wood:'<rect x="10" y="13" width="44" height="30" rx="3"/><path d="M13 21c16 9 23-10 38-1M13 28c15 7 28-4 38-4M13 34c18 5 26-9 38-4"/>',
+ metal:'<rect x="10" y="12" width="44" height="32" rx="3"/><path d="M20 40l18-24m-12 24l18-24"/><circle cx="15" cy="17" r="1"/><circle cx="49" cy="39" r="1"/>',
+ shell:'<path d="M12 43V26q0-15 15-15h10q15 0 15 15v17H12z"/><path d="M17 39V26q0-10 11-10h8q11 0 11 10v13zm9-15l6-4 6 4m-12 2v3l5 4m8-7v3l-5 4"/>',
+ glue:'<path d="M24 19h16l5 21q0 4-4 4H23q-4 0-4-4l5-21zm4 0l1-8h6l1 8m-9 11h10"/>',
+ clip:'<path d="M14 13h12v17h12V13h12v28H14V13zm6 7h6m12 0h6M20 35h24"/>',
+ screw:'<circle cx="32" cy="27" r="15"/><circle cx="32" cy="27" r="11"/><path d="M26 27h12m-6-6v12M11 45h42"/>'
+};
+function partIcon(type){
+ return '<svg viewBox="0 0 64 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(drawings[type]||drawings.board)+'</svg>';
+}
+let selectedPart=null;
+function materialComplete(i,s){return !hardware[i]||hardware[i].slots.every(p=>s.hardware?.installed?.[p.key]===true);}
+function hardwareMarkup(i,s){
+ const h=hardware[i], msg='Glisse une pièce sur son support, ou sélectionne-la puis choisis son support.';
+ return '<div class="hardware"><div class="hardware-head"><b>'+esc(h.title)+'</b><p>'+esc(msg)+'</p></div>'+
+ '<div class="socket-board">'+h.slots.map(({key,name,fixed,parts})=>{
+  const placed=s.hardware?.installed?.[key],part=parts[s.conf[key]];
+  return '<button class="socket" data-socket="'+key+'" aria-label="'+esc(name+(placed?' : '+part[0]:' : emplacement vide'))+'">'+
+   '<strong>'+esc(name)+'</strong><span class="socket-connect">'+esc(fixed)+'</span>'+
+   '<span class="socket-piece">'+(placed?partIcon(part[1])+'<span>'+esc(part[0])+'</span>':'<span class="socket-empty" aria-hidden="true">＋</span><span>Déposer la pièce</span>')+'</span></button>';
+ }).join("")+'</div><div class="stock">'+h.slots.map(({name,key,parts})=>'<fieldset><legend>'+esc(name)+' · pièces disponibles</legend><div class="stock-rack">'+parts.map(([title,type],j)=>
+  '<button class="part" data-stock="'+key+'" data-piece="'+j+'" draggable="true" aria-pressed="'+(selectedPart?.[0]===key&&selectedPart[1]===j)+'">'+partIcon(type)+'<span>'+esc(title)+'</span></button>').join("")+'</div></fieldset>').join("")+'</div>'+
+ '<p class="dim hardware-note" id="material-note" role="status">'+(materialComplete(i,s)?'Montage prêt : lance l’essai.':'Installe une pièce dans chaque emplacement.')+'</p></div>';
+}
+function wireHardware(i,s){
+ const h=hardware[i];if(!h)return;
+ function put(key){
+  const n=$("#material-note");if(!selectedPart){n.textContent="Sélectionne d’abord une pièce.";return}
+  if(selectedPart[0]!==key){n.textContent="Cette pièce ne va pas sur ce support. Essaie l’autre emplacement.";return}
+  const j=selectedPart[1];const p=h.slots.find(u=>u.key===key);
+  if(!p||!p.parts[j])return;
+  s.hardware??={installed:{},placed:[]};s.hardware.placed.push({support:p.name,piece:p.parts[j][0]});
+  if(s.hardware.placed.length>30)s.hardware.placed.shift();
+  s.hardware.installed[key]=true;s.conf[key]=j;selectedPart=null;store();
+  render(false);$("#material-note").textContent=materialComplete(i,s)?"Montage prêt : lance l’essai.":p.parts[j][0]+" installé. Il reste un emplacement à préparer.";
+  $("#bench .socket[data-socket='"+key+"']").focus({preventScroll:true});
+ }
+ $("#bench").querySelectorAll(".part").forEach(b=>{
+  const val=[b.dataset.stock,+b.dataset.piece];
+  b.onclick=()=>{
+   selectedPart=val;$("#bench").querySelectorAll(".part").forEach(p=>p.setAttribute("aria-pressed",String(p===b)));
+   $("#material-note").textContent="Pièce sélectionnée. Choisis son emplacement.";
+  };
+  b.ondragstart=e=>{selectedPart=val;e.dataTransfer.setData("text/plain",val.join(":"));e.dataTransfer.effectAllowed="move"};
+  b.ondragend=()=>$("#bench").querySelectorAll(".drag-hover").forEach(p=>p.classList.remove("drag-hover"));
+ });
+ $("#bench").querySelectorAll(".socket").forEach(b=>{
+  b.onclick=()=>put(b.dataset.socket);
+  b.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect="move";b.classList.add("drag-hover")};
+  b.ondragleave=()=>b.classList.remove("drag-hover");
+  b.ondrop=e=>{e.preventDefault();b.classList.remove("drag-hover");if(selectedPart&&e.dataTransfer.getData("text/plain")===selectedPart.join(":"))put(b.dataset.socket)};
+ });
+}
+
+</script><script>
+"use strict";
 const $=q=>document.querySelector(q);
 const asset=x=>window.portAssets?.[x]||'assets/'+x;
 const SKEY='sicit-port-v2';
@@ -457,7 +564,7 @@ const ready=(m,s)=>m.tests.every((_,j)=>s.results[sig(s.conf)]?.[j]?.ok);
 function openStation(i,focus=true,opts={}){
  if(!canOpen(i)||race)return;
  station=i;guided=null;state.last=i;const s=state.missions[i],m=data[i];store();
- const l=learnerState(s);chosen=0;prediction=null;activeRows=null;selectedTile=null;quizChoice=null;tutorial=false;step=s.done?"done":ready(m,s)?(l.matched?(s.reason.trim().length>=15?"quiz":"trace"):"drag"):s.attempts.length?"prepare":"observe";
+ const l=learnerState(s);chosen=0;prediction=null;activeRows=null;selectedTile=null;selectedPart=null;quizChoice=null;tutorial=false;step=s.done?"done":ready(m,s)?(l.matched?(s.reason.trim().length>=15?"quiz":"trace"):"drag"):s.attempts.length?"prepare":"observe";
  $("#sector").textContent=m.place.toUpperCase();$("#bench").hidden=false;$(".scene").classList.add("at-work");
  if(opts.park!==false)window.portWorld?.goTo(i,1);
  window.portWorld?.onBench(true);
@@ -493,7 +600,7 @@ function render(focus=false){
  }else if(step==="prepare"){
   body='<div class="questline">'+esc(f.goal)+'</div>'+
   (i===0&&s.attempts.length<3?'<p class="coach">Commence par le trajet de l’énergie. Le relais doit être entre la batterie et les LED.</p>':'')+
-  '<div class="control-rack">'+configMarkup(m,s)+'</div>'+progressMarkup(m,s)+'<div class="row"><button id="goTest" class="primary">Choisir l’essai →</button></div>';
+  (hardware[i]?hardwareMarkup(i,s):'<div class="control-rack">'+configMarkup(m,s)+'</div>')+progressMarkup(m,s)+'<div class="row"><button id="goTest" class="primary" '+(materialComplete(i,s)?'':'disabled')+'>Choisir l’essai →</button></div>';
  }else if(step==="test"){
   const log=s.results[sig(s.conf)]||{}, remaining=m.tests.findIndex((_,j)=>!log[j]?.ok);
   const predLabels=f.predict||["Conforme","Non conforme"];const showPrediction=!tutorial&&(prediction===null&&!activeRows&&!log[chosen]||prediction!==null&&!activeRows);
@@ -528,12 +635,13 @@ function render(focus=false){
  $("#bench-help").onclick=openHelp;
  $("#bench-course").onclick=showCourse;
  $("#bench-video").onclick=showVideo;
+ if(step==="prepare"&&hardware[i])wireHardware(i,s);
  if(step==="drag")wireDrag(i,s);
  if(step==="quiz")wireQuiz(i,s);
  if($("#replayCheck"))$("#replayCheck").onclick=()=>{const l=learnerState(s);l.slots={};l.matched=false;l.items={};delete l.feedback;selectedTile=null;quizChoice=null;store();moveStep(ready(m,s)?"drag":"prepare")};
  if($("#observe"))$("#observe").onclick=()=>{tutorial=true;step="test";chosen=0;prediction=null;doRun();render(true)};
  if($("#prepare"))$("#prepare").onclick=()=>moveStep("prepare");
- if($("#goTest"))$("#goTest").onclick=()=>{tutorial=false;const log=s.results[sig(s.conf)]||{};chosen=Math.max(0,m.tests.findIndex((_,j)=>!log[j]?.ok));prediction=null;activeRows=null;moveStep("test")};
+ if($("#goTest"))$("#goTest").onclick=()=>{if(!materialComplete(i,s))return;tutorial=false;const log=s.results[sig(s.conf)]||{};chosen=Math.max(0,m.tests.findIndex((_,j)=>!log[j]?.ok));prediction=null;activeRows=null;moveStep("test")};
  $("#bench").querySelectorAll(".option").forEach(b=>b.onclick=()=>{
   s.conf[b.dataset.key]=+b.dataset.id;store();
   $("#bench").querySelectorAll('.option[data-key="'+b.dataset.key+'"]').forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
@@ -576,7 +684,7 @@ function completeStation(){
  moveStep("done");progress();window.portWorld?.signal(station,true);notice("Poste remis en service");
 }
 function download(){
- const out={jeu:"Archipel SI-CIT",version:3,note:"Essais simulés ; les justifications sont à relire. Aucune identité collectée.",ateliers:data.map((m,i)=>({titre:m.title,module:m.tag,valide:state.missions[i].done,indices:state.missions[i].hints,essais:state.missions[i].attempts,validation:state.missions[i].accepted??null,controle:state.missions[i].learn??null})),meilleureRegate_s:state.raceBest};
+ const out={jeu:"Archipel SI-CIT",version:3,note:"Essais simulés ; les justifications sont à relire. Aucune identité collectée.",ateliers:data.map((m,i)=>({titre:m.title,module:m.tag,valide:state.missions[i].done,indices:state.missions[i].hints,essais:state.missions[i].attempts,validation:state.missions[i].accepted??null,controle:state.missions[i].learn??null,assemblage:state.missions[i].hardware?.placed??[]})),meilleureRegate_s:state.raceBest};
  const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"}), a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Carnet_Archipel_SI-CIT.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function modal(markup){$("#modal-content").innerHTML=markup;$("#modal").showModal()}
