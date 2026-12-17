@@ -93,3 +93,22 @@ Repères de conception : [découverte guidée (Alfieri et al.)](https://doi.org/
 Ces travaux aident à concevoir le jeu, pas à établir son efficacité dans cette
 classe. Pour un essai en classe, observer : le premier réglage autonome, la
 révision après un échec et la justification individuelle sur une variante nouvelle.
+
+## Version 3 : cours et validation de sortie
+
+Chaque poste donne accès aux boutons **Cours**, **Vidéo** et **Indice** quel que
+soit le moment de l’activité. Les capsules proposent une narration française
+masculine et des sous-titres intégrés, avec transcription. La lecture ne démarre
+pas automatiquement.
+
+Le contrôle comporte trois étapes après le simulateur : glisser-déposer,
+garder une preuve, puis passer le QCM. Le glisser-déposer est aussi utilisable en
+sélectionnant une carte puis une case (au clavier, à la souris ou au toucher).
+Trois questions par poste, dont une variante nouvelle, vérifient la compréhension.
+Une erreur reçoit un retour explicatif et peut être corrigée. Le prochain poste
+se débloque après validation du montage, du classement et des trois questions.
+Les premières réponses, les nouvelles tentatives et la justification sont
+disponibles dans l’export du carnet. Les postes déjà obtenus en V2 ne sont pas
+retirés ; pour repasser le nouveau contrôle, ouvrir le poste et choisir
+**Refaire le contrôle**. Le résultat corrigé n’est pas une note : pour vérifier
+le transfert sans aide, donner une situation courte non encore rencontrée.
