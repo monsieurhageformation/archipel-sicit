@@ -3,6 +3,71 @@
 @media(max-width:880px){.hero{align-items:start}.layout{grid-template-columns:minmax(0,1fr) minmax(192px,27%)}.station small{font-size:.6rem}}@media(max-width:665px){.hero{display:block}.hero .reward{margin-top:9px}.layout,.benchgrid{grid-template-columns:1fr}.scene{min-height:380px}.stations{grid-template-columns:repeat(2,minmax(0,1fr))}.station{grid-template-columns:26px minmax(0,1fr) auto;padding:5px 3px}.asidehead{padding-bottom:8px}.brand span{display:none}.topactions{gap:4px}.topactions button{font-size:.76rem}footer{flex-direction:column}.benchhead{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .scene-foot .row{margin:0;gap:4px;justify-content:flex-end}@media(max-width:440px){.scene-foot span{display:none}.scene-foot{justify-content:flex-end}}
+
+/* V2: the repair console is part of the world, not a document below it. */
+.scene{min-height:clamp(550px,70vh,810px)}
+canvas{cursor:grab}canvas:active{cursor:grabbing}
+.hero{margin:2px 0 16px}
+.hero h1{font-size:clamp(2rem,4.35vw,4.5rem)}
+.mission-hud{position:absolute;z-index:3;top:14px;left:14px;max-width:min(310px,calc(100% - 28px));width:max-content;padding:9px 11px;background:#0b1c22ed;border:1px solid #6c907d;border-radius:9px;display:grid;gap:3px;box-shadow:0 10px 24px #0a161c3b}
+.mission-hud strong{color:var(--accent);font-size:.95rem;line-height:1.2}
+.mission-hud small{color:#d8e6e2;font-size:.73rem}
+.mission-hud .guide{margin-top:4px;padding:.3em .6em;min-height:32px;text-align:left;width:max-content;font-size:.75rem}
+.weather{left:auto;right:14px;top:14px;text-align:right}
+.interact{position:absolute;z-index:5;bottom:63px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffc969;color:#152629;border-color:#ffc969;font-weight:800;box-shadow:0 0 0 4px #07181988}
+.interact:hover:not(:disabled){color:white}
+.interact kbd{display:inline-block;background:#152629;color:#ffe4ad;padding:2px 6px;border-radius:4px;margin-right:5px}
+.world-status{position:absolute;z-index:7;left:14px;bottom:68px;pointer-events:none;background:#0b1c22f6;color:var(--mint);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:.8rem;max-width:38ch}
+.world-status:empty{display:none}
+.scene.at-work .scene-foot,.scene.at-work .weather,.scene.at-work #label-layer,.scene.at-work .interact{display:none}
+#bench{position:absolute;z-index:6;inset:10px 10px 10px auto;width:min(510px,63%);max-height:calc(100% - 20px);padding:0;margin:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:linear-gradient(150deg,#15303a,#0d2530 72%);box-shadow:0 14px 40px #05131a9e;border:1px solid #6d8d85;overflow:hidden}
+#bench h2{margin:3px 0 0;font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.08}
+.benchhead{padding:10px 12px 5px}
+.benchhead .icon-close{font-size:.83rem;padding:3px 8px;min-height:36px;width:36px;flex-shrink:0}
+.bench-step{font-size:.77rem;font-weight:700;color:var(--mint);padding:4px 12px 8px;border-bottom:1px solid var(--line)}
+.bench-body{padding:10px 12px;overflow:auto;overscroll-behavior:contain;display:grid;gap:8px;align-content:start}
+.bench-body p,.bench-body label{font-size:.86rem}
+.bench-foot{display:flex;padding:5px 12px;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);color:var(--muted);font-size:.67rem}
+.bench-foot button{min-height:34px;padding:.23em .65em;font-size:.76rem;flex-shrink:0}
+.questline{font-size:.99rem;font-weight:750;color:#ffe6b8;line-height:1.22}
+.questline span{display:block;color:#b8d2cf;font-size:.76rem;margin-top:3px;font-weight:500}
+.bench-body .row{margin:0;gap:5px}
+.bench-body button{font-size:.78rem}
+.bench-body .row button{min-height:36px}
+.control-rack{display:grid;gap:6px}
+.control-rack fieldset{margin:0;min-width:0;padding:4px 6px 6px;border:1px solid #4d696b;border-radius:7px}
+.control-rack legend{color:var(--mint);padding:0 4px;font-size:.78rem;font-weight:750}
+.option-rack{display:flex;flex-wrap:wrap;gap:4px}
+.option-rack .option{min-height:34px;text-align:left;font-size:.75rem;padding:5px 7px;background:#152d36}
+.option .terminal{font-size:.63rem;margin-right:5px;color:#8fbcb0}
+.option[aria-pressed=true],.scenario[aria-pressed=true],.predict[aria-pressed=true]{background:#49624e;border-color:#ffc979;color:#fff4d8}
+.scenario-switch,.case-pips{display:flex;flex-wrap:wrap;gap:4px}
+.scenario-switch button{min-height:30px;font-size:.72rem;padding:3px 7px}
+.case-pips span{background:#101f28;border:1px solid var(--line);font-size:.68rem;padding:2px 5px;border-radius:5px}
+.instrument{display:flex;background:#081c26;border:1px solid #496566;border-radius:8px;align-items:center;gap:10px;padding:5px 9px;min-height:53px;transition:background .22s}
+.instrument>span{display:grid;place-items:center;background:#28454a;border:1px solid #597675;border-radius:50%;width:32px;height:32px;flex-shrink:0;color:#e3c88f;font-size:1.05rem}
+.instrument b{display:block;font:800 1.16rem/1.05 ui-monospace,monospace;text-transform:uppercase;overflow-wrap:anywhere}
+.instrument small{display:block;color:#c0d3d5;font-size:.71rem}
+.instrument.lamp-on{background:radial-gradient(ellipse at 12px 50%,#8d682d,#293530 46%,#0b2028);border-color:#ceb77e}
+.instrument.lamp-on>span{color:#ffdc83;background:#956b2f;box-shadow:0 0 11px #ffd27880}
+.instrument.standby{opacity:.82}
+.instrument.standby b{font-size:.87rem}
+.coach,.prediction{border-left:3px solid #88b8aa;background:#11252b;border-radius:3px;padding:6px 8px;font-size:.78rem}
+.prediction span{display:block;margin-bottom:3px}
+.coach.bad{border-color:var(--accent)}.coach.good{border-color:var(--mint)}
+.bench-body .report{margin:0;gap:3px}
+.bench-body .metric{font-size:.75rem;padding:3px 7px}
+.bench-body .metric small{font-size:.68rem}
+.trace-evidence{display:grid;gap:3px;font-size:.78rem}
+.trace-evidence>div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
+#bench textarea{min-height:70px;margin:0}
+.restored{padding:15px 9px;background:radial-gradient(ellipse at center,#254e41,#0f262c);text-align:center;border-radius:12px}
+.restored-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:4px;background:var(--mint);color:#163229;font-size:1.15rem;font-weight:800}
+.restored b{display:block;color:var(--mint)}
+body.race .mission-hud{display:none}
+@media(max-width:850px){.weather{display:none}#bench{width:min(510px,76%)}}
+@media(max-width:665px){.scene{min-height:clamp(490px,73vh,660px)}#bench{inset:9px 8px 9px 8px;width:auto;max-height:calc(100% - 18px);background:#102a34f5}.mission-hud{font-size:.9rem}.world-status{bottom:59px}}
+@media(prefers-reduced-motion:reduce){.instrument{transition:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">Aller au jeu</a>
@@ -12,9 +77,9 @@
 <div class="layout">
 <section class="scene" aria-label="Archipel 3D">
  <canvas id="world" tabindex="0" aria-label="Archipel 3D. Déplace-toi avec les flèches ou utilise les accès directs au plan de mission."></canvas>
- <div id="weather" class="weather"><span>◉ VUE DE L’ARCHIPEL</span><strong id="sector">QUAI D’ARRIVÉE</strong></div>
+ <div id="missionHUD" class="mission-hud"><span class="kicker">PROCHAIN OBJECTIF</span><strong id="hud-target"></strong><small id="hud-prompt">Fais glisser la souris pour regarder.</small><button id="guide" class="guide">➜ Suivre le balisage</button></div><div id="world-status" class="world-status" role="status"></div><button id="interact" class="interact" hidden></button><section id="bench" aria-label="Atelier d’ingénierie dans la scène" hidden></section><div id="weather" class="weather"><span>◉ VUE DE L’ARCHIPEL</span><strong id="sector">QUAI D’ARRIVÉE</strong></div>
  <div id="loading" class="loading" role="status">Le port se charge… Les ateliers restent accessibles dans le plan.</div>
- <div class="scene-foot"><span id="map-tip">Flèches / ZQSD · marcher</span><div class="row"><button id="immersion" aria-pressed="false">◉ Vue immersive</button><button id="focusMap" title="Recentrer la vue">◎ Recentrer</button></div></div>
+ <div class="scene-foot"><span id="map-tip">Souris · regarder / molette · zoom / ZQSD ou flèches · avancer</span><div class="row"><button id="immersion" aria-pressed="false">◉ Vue immersive</button><button id="focusMap" title="Recentrer la vue">◎ Recentrer</button></div></div>
  <div id="label-layer"></div>
  <div id="rewardHUD" hidden><b id="regate-count">0 / 8 balises</b><span id="regate-time">00:00</span><button id="quitReward">Retour au port</button></div>
 </section>
@@ -24,8 +89,8 @@
  <div id="stations" class="stations"></div>
 </aside>
 </div>
-<section id="bench" aria-label="Atelier d’ingénierie" hidden></section>
-<footer><span>SI-CIT · SECONDE · MISSION 01</span><span>Modèles simplifiés · progression sur cet appareil · aucun compte élève</span></footer>
+
+<footer><span>SI-CIT · SECONDE · VERSION 2</span><span>Modèles simplifiés · progression sur cet appareil · aucun compte élève</span></footer>
 </main>
 <dialog id="modal"><div id="modal-content"></div><form method="dialog"><button class="primary">Fermer</button></form></dialog>
 <script>window.portAssets={};function loadAsset(path,mime,base64){const binary=atob(base64),data=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i);window.portAssets[path]=URL.createObjectURL(new Blob([data],{type:mime}));}
@@ -128,6 +193,21 @@ const data=[
  trace:"Rédige ta note de passation : résultat mesuré, décision, et conduite à tenir en cas d’échec."
 }
 ];
+const fieldNotes=[
+{goal:"Rallume le phare sans le laisser allumé le jour.",first:"Observe la panne avec le montage en place.",verb:"Brancher",action:"Mettre sous tension",next:"Rétablis le courant, puis vérifie la commande.",predict:["La lampe s’allume","La lampe reste éteinte"],result:(rows)=>rows[0].value==="allumée"?0:1,repair:["Le relais doit couper l’énergie le jour. Change le trajet entre batterie et LED.","Le capteur transmet une mesure à la carte ; il ne fournit pas le courant des LED."],start:"Prends un repère : la batterie fournit l’énergie. Suis son circuit jusqu’aux LED.",reason:"De nuit… De jour… C’est le relais qui…"},
+{goal:"Garde le quai éclairé jusqu’au matin.",first:"Compare lumière disponible et énergie restante.",verb:"Équiper",action:"Simuler la nuit",next:"Teste la même installation quand la météo se dégrade.",repair:["L’éclairage est sous 10 lx. Essaie une lampe plus lumineuse puis contrôle l’autonomie.","Le pack est vide avant l’aube. Augmente l’énergie disponible ou réduis la consommation."],reason:"Avec … W pendant … h, il faut … Wh. Les LED éclairent à … lx."},
+{goal:"Garde la lampe allumée quand le ventilateur est débranché.",first:"Essaie la distribution actuelle, puis isole un appareil.",verb:"Câbler",action:"Mesurer les branches",next:"Observe ce qui se passe quand une branche est ouverte.",repair:["La lampe n’a pas ses 12 V. Vérifie si elle est sur une branche indépendante.","Le ventilateur n’a pas la tension attendue. Compare les chemins entre alimentation et récepteurs.","Le courant total dépasse le calibre. Compare la mesure avec la limite."],reason:"Quand on débranche le ventilateur, la lampe… car…"},
+{goal:"Place le capteur là où il mesure juste.",first:"Prends une mesure et compare-la à la référence.",verb:"Déplacer",action:"Prendre la mesure",next:"Vérifie que ton emplacement reste fiable dans les autres scènes.",repair:["La mesure est trop éloignée du luxmètre. Change d’abord une seule chose : l’emplacement ou la correction.","Calcule l’écart entre mesure et référence. Ton objectif : au maximum 3 lx."],reason:"Dans la scène … le capteur indique … lx contre … lx à la référence."},
+{goal:"Empêche la passerelle de fléchir sans l’alourdir.",first:"Teste la structure avant et après renfort.",verb:"Renforcer",action:"Charger la passerelle",next:"La charge augmente : vérifie que le même modèle tient.",repair:["La flèche est trop grande. Compare l’effet d’une diagonale à celui d’un profil plus épais.","La structure pèse trop lourd. Allège un profil puis mesure de nouveau la flèche."],reason:"Mon renfort limite la flèche à … mm pour … kg. En vrai, il faudrait vérifier…"},
+{goal:"Programme l’allumage seulement sous le seuil.",first:"Teste ton réglage juste en dessous, puis exactement au seuil.",verb:"Programmer",action:"Exécuter le programme",next:"Vérifie aussi la règle quand le seuil change.",predict:["La lampe s’allume","La lampe reste éteinte"],result:(rows)=>rows[1].value==="allumée"?0:1,repair:["Lis l’état de la condition, surtout à l’égalité. Compare < et ≤.","Si la condition est correcte mais la lampe ne l’est pas, change l’action de la branche qui s’exécute."],reason:"À la valeur exacte du seuil, la lampe… parce que…"},
+{goal:"Protège la balise de l’eau sans la rendre irréparable.",first:"Assemble une coque et une fermeture, puis mets-les à l’épreuve.",verb:"Assembler",action:"Tester la balise",next:"Le même assemblage doit aussi s’ouvrir vite.",repair:["Le critère de protection ou le temps de démontage n’est pas atteint. Compare les fermetures.","Le coût dépasse le budget. Compare les deux matériaux étanches."],reason:"J’ai préféré… à… car j’ai mesuré…"},
+{goal:"Remets le port en service sans mettre l’équipe en danger.",first:"Prépare les étapes, puis joue la réception.",verb:"Organiser",action:"Jouer la réception",next:"Un contrôle échoue. Que fait ton équipe ?",repair:["Il faut tester avant de déclarer l’ouverture.","L’équipe suivante doit pouvoir comparer ce qui était attendu et ce qui a été observé.","Tant qu’un contrôle échoue, isole l’installation et alerte la personne responsable."],reason:"Si le résultat attendu est… mais qu’on observe…, notre décision est…"}
+];
+data[1].tests.push(["Nuit prolongée","90 % de charge · 9 h"]);
+data[1].run=(c,t)=>{const lux=[8,12,20][c.led],p=[4,6,10][c.led],h=t===2?9:8,wh=([40,56,72][c.pack]*(t?.9:1)-p*h);return [metric("Éclairement",lux+" lx","≥ 10 lx",lux>=10),metric("Énergie restante",Math.round(wh*10)/10+" Wh","≥ 0 Wh en fin de nuit",wh>=0)]};
+data[5].tests.push(["Seuil recalibré","Mesure et seuil à 10 lx"]);
+data[5].run=(c,t)=>{const x=t===3?10:24+t,seuil=t===3?10:25,on=x<seuil,r=[x<=seuil,x<seuil,x>=seuil][c.op],a=r?c.on:c.off;return [metric("Condition",r?"vraie":"fausse",on?"vraie":"fausse",on===r),metric("Lampe",a?"allumée":"éteinte",on?"allumée":"éteinte",on===!!a)]};
+data[5].vars[0].label="Comparer la mesure au seuil";
 
 </script><script>
 "use strict";
@@ -138,88 +218,164 @@ const defaults=()=>({version:2,missions:data.map(m=>({conf:Object.fromEntries(m.
 const state=(()=>{try{let s=JSON.parse(localStorage.getItem(SKEY));return s?.version===2&&s.missions?.length===8?s:defaults()}catch{return defaults()}})();
 const store=()=>{try{localStorage.setItem(SKEY,JSON.stringify(state));return true}catch{return false}};
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-let station=null, chosen=0, race=false;
+let station=null, chosen=0, step="observe", race=false, nearby=null, prediction=null, activeRows=null, tutorial=false, guided=null;
 const sig=c=>JSON.stringify(c);
 const count=()=>state.missions.filter(m=>m.done).length;
 const next=()=>state.missions.findIndex(m=>!m.done);
-const canOpen=i=>i===0||state.missions[i-1].done||state.missions[i].done;
-const positionNames=data.map(m=>m.place.toUpperCase());
-const say=(t="",status="")=>{const el=$("#feedback");if(el){el.textContent=t;el.className=status}};
-const progress=()=>{
+const canOpen=i=>Number.isInteger(i)&&i>=0&&i<data.length&&(i===0||state.missions[i-1].done||state.missions[i].done);
+let alertTimer;
+function notice(message){
+ const box=$("#world-status");box.textContent=message;
+ clearTimeout(alertTimer);alertTimer=setTimeout(()=>box.textContent="",3500)
+}
+function near(i){
+ if(!Number.isInteger(i)||i<0){nearby=null}else{nearby=i}
+ const btn=$("#interact"), show=nearby!==null&&!race&&station===null&&canOpen(nearby);
+ btn.hidden=!show;
+ if(show){btn.innerHTML='<kbd>E</kbd> Ouvrir le poste';btn.setAttribute("aria-label","Ouvrir "+data[nearby].title)}
+ if(nearby!==null&&guided===nearby){guided=null;updateHUD()}
+}
+function updateHUD(){
+ const n=next(), h=$("#hud-target"), p=$("#hud-prompt"), guide=$("#guide");
+ $("#missionHUD").hidden=race||station!==null;
+ if(n<0){h.textContent="Le port est réparé";p.textContent="La régate est disponible.";guide.hidden=true;return}
+ h.textContent=String(n+1).padStart(2,"0")+" / "+data[n].title;
+ p.textContent=nearby===n?"Tu es arrivé. Appuie sur E.":guided===n?"Le rover suit le balisage jusqu’au poste.":"Suis la balise marquée, ou active le guidage.";
+ guide.hidden=nearby===n;guide.textContent=guided===n?"Guidage en cours…":"➜ Guider le rover";guide.disabled=guided===n;
+}
+function progress(){
  const c=count(), n=next();
- $("#topcount").textContent=c+" / 8";
- $("#prog").style.width=(c*12.5)+"%";
- $("#objective").textContent=n<0?"Port opérationnel. La régate est disponible.":n===0?"Commence au phare. Pas besoin de savoir se déplacer en 3D.":"Prochaine étape : "+data[n].title+".";
+ $("#topcount").textContent=c+" / 8";$("#prog").style.width=(c*12.5)+"%";
+ $("#objective").textContent=n<0?"Port opérationnel. La régate est disponible.":n===0?"Commence au phare. L’accès direct est toujours disponible.":"Prochaine réparation : "+data[n].title+".";
  $("#reward").disabled=c!==8||race;
- $("#reward small").textContent=c===8?"Mode libre · aucune consigne de cours":"À débloquer · "+(8-c)+" atelier"+(8-c===1?"":"s");
+ $("#reward small").textContent=c===8?"Mode libre · aucune consigne de cours":"À débloquer · "+(8-c)+" poste"+(8-c===1?"":"s");
  $("#stations").innerHTML=data.map((m,i)=>{
   let s=state.missions[i], un=canOpen(i);
   return '<button class="station '+(i===station?'selected':'')+'" data-index="'+i+'" '+(un?'':'disabled')+'><i aria-hidden="true">'+m.icon+'</i><span>'+esc(m.title)+'<small>'+esc(m.tag)+'</small></span><strong aria-hidden="true">'+(s.done?'✓':un?'→':'·')+'</strong></button>'
  }).join('');
  $("#stations").querySelectorAll('button').forEach(b=>b.onclick=()=>openStation(+b.dataset.index,true));
- window.portWorld?.refresh();
-};
-function openStation(i,scroll=true){
+ updateHUD();near(nearby);window.portWorld?.refresh();
+}
+function guideTo(i){
+ if(!canOpen(i))return;
+ if(station!==null)closeBench(false);
+ if(window.portWorld?.moveToStation){const routing=window.portWorld.moveToStation(i);guided=routing===false?null:i;updateHUD();$("#world").focus({preventScroll:true});}
+ else openStation(i,true);
+}
+function closeBench(focus=true){
+ station=null;$("#bench").hidden=true;$(".scene").classList.remove("at-work");window.portWorld?.onBench(false);progress();
+ if(focus)$("#world").focus({preventScroll:true});
+}
+function moveStep(to){step=to;render(true)}
+function scenarioKey(){return sig(state.missions[station].conf)}
+const ready=(m,s)=>m.tests.every((_,j)=>s.results[sig(s.conf)]?.[j]?.ok);
+function openStation(i,focus=true,opts={}){
  if(!canOpen(i)||race)return;
- station=i;chosen=0;state.last=i;store();
- $("#sector").textContent=positionNames[i];
- const m=data[i], s=state.missions[i];
- $("#bench").hidden=false;
- $("#bench").innerHTML=
-  '<div class="benchhead"><div><p class="kicker">'+esc(m.tag)+' / '+esc(m.place.toUpperCase())+'</p><h2 tabindex="-1">'+esc(m.title)+'</h2><p>'+esc(m.problem)+'</p></div><span class="chip">'+(s.done?'ATELIER VALIDÉ':'PANNE À RÉSOUDRE')+'</span></div>'+
-  '<div class="benchgrid"><div><div class="box"><h3>1 / Préparer l’essai</h3><p>'+esc(m.procedure)+'</p><div class="form-grid tools">'+m.vars.map(v=>'<label for="'+v.key+'">'+esc(v.label)+'<select id="'+v.key+'">'+v.values.map((p,j)=>'<option value="'+j+'" '+(s.conf[v.key]===j?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label>').join('')+'</div></div>'+
-  '<div class="box"><h3>2 / Tester et comparer</h3><p class="dim">La simulation conserve jusqu’à 30 essais. Les cas doivent réussir avec les mêmes réglages.</p><div class="row"><label for="scenario">Situation à tester <select id="scenario">'+m.tests.map((x,j)=>'<option value="'+j+'">'+esc(x[0]+' · '+x[1])+'</option>').join('')+'</select></label><button class="primary" id="run">▶ Lancer l’essai</button></div><div id="feedback" aria-live="polite"></div><div id="result" class="report"></div><div id="testlog" class="testlog"></div></div>'+
-  '<div class="box"><h3>3 / Consigner et remettre en service</h3><label for="trace">'+esc(m.trace)+'</label><textarea id="trace" maxlength="800" placeholder="Indique ce que tu as modifié et le résultat qui a guidé ta décision.">'+esc(s.reason)+'</textarea><p class="dim">Le jeu vérifie les essais. L’explication reste à relire avec l’enseignant.</p><div class="row"><button id="validate" class="primary">Valider cet atelier</button>'+(s.done&&i<7?'<button id="next">Atelier suivant →</button>':'')+'</div><p id="validation" aria-live="polite"></p></div></div>'+
-  '<div><div class="box"><h3>Ressources de l’atelier</h3><details><summary>Ouvrir la fiche méthode</summary><p>'+esc(m.resource)+'</p></details><div class="row"><button id="hint">Afficher un indice</button></div><div id="hints" aria-live="polite"></div>'+
- (m.media?'<details class="media"><summary>Voir / écouter l’explication</summary><video controls preload="metadata" playsinline poster="'+asset('media/'+m.media+'.webp')+'" src="'+asset('media/'+m.media+'.mp4')+'">Vidéo à télécharger.</video><audio controls preload="none" src="'+asset('media/'+m.media+'.mp3')+'">Audio à télécharger.</audio><p><a target="_blank" rel="noopener" href="'+asset('media/'+m.media+'.txt')+'">Lire la transcription</a></p></details>':'')+
- '</div><div class="box"><h3>Ton cap</h3><p id="cap">Lance un essai, puis regarde ce qui répond ou non au cahier des charges.</p><button id="backmap" class="tools">↑ Revenir à la carte</button></div></div></div>';
- m.vars.forEach(v=>$("#"+v.key).onchange=e=>{s.conf[v.key]=+e.target.value;store();$("#result").innerHTML="";say("Réglages modifiés. Rejoue chaque situation avec ce montage.");logTests()});
- $("#scenario").onchange=e=>{chosen=+e.target.value;$("#result").innerHTML=""};
- $("#run").onclick=()=>runExperiment(m,s);
- $("#trace").oninput=e=>{s.reason=e.target.value;store()};
- $("#hint").onclick=()=>{s.hints=Math.min(m.hint.length,s.hints+1);store();showHints(m,s)};
- $("#validate").onclick=()=>validate(m,s);
- if($("#next"))$("#next").onclick=()=>openStation(i+1,true);
- $("#backmap").onclick=()=>{$("#world").scrollIntoView();$("#world").focus({preventScroll:true})};
- const video=$("#bench video"), audio=$("#bench audio");
- if(video&&audio){video.onplay=()=>audio.pause();audio.onplay=()=>video.pause()}
- showHints(m,s);logTests();progress();
- window.portWorld?.goTo(i,1);
- if(scroll){$("#bench h2").focus({preventScroll:true});$("#bench").scrollIntoView({block:"start",behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+ station=i;guided=null;state.last=i;const s=state.missions[i],m=data[i];store();
+ chosen=0;prediction=null;activeRows=null;tutorial=false;step=s.done?"done":ready(m,s)?"trace":s.attempts.length?"prepare":"observe";
+ $("#sector").textContent=m.place.toUpperCase();$("#bench").hidden=false;$(".scene").classList.add("at-work");
+ if(opts.park!==false)window.portWorld?.goTo(i,1);
+ window.portWorld?.onBench(true);
+ render(focus);progress();
 }
-function showHints(m,s){
- $("#hints").innerHTML=m.hint.slice(0,s.hints).map((h,i)=>'<p class="dim"><b>Indice '+(i+1)+'</b> · '+esc(h)+'</p>').join('');
- $("#hint").disabled=s.hints===m.hint.length;
+function openHelp(){
+ const m=data[station],s=state.missions[station],f=fieldNotes[station];
+ modal('<h2>Un coup de main</h2><p>'+esc(f.start||m.procedure)+'</p><p id="revealed">'+(s.hints?esc(m.hint[s.hints-1]):'Tu peux relire une méthode ou demander un indice.')+'</p><div class="row"><button id="hint" '+(s.hints>=m.hint.length?'disabled':'')+'>Indice '+Math.min(s.hints+1,m.hint.length)+'</button></div><details><summary>Fiche méthode</summary><p>'+esc(m.resource)+'</p></details>'+
+ (m.media?'<details><summary>Vidéo, audio et texte</summary><video controls preload="none" playsinline poster="'+asset("media/"+m.media+".webp")+'" src="'+asset("media/"+m.media+".mp4")+'"></video><audio controls preload="none" src="'+asset("media/"+m.media+".mp3")+'"></audio><p><a target="_blank" rel="noopener" href="'+asset("media/"+m.media+".txt")+'">Lire la transcription</a></p></details>':''));
+ $("#hint").onclick=()=>{s.hints=Math.min(m.hint.length,s.hints+1);store();$("#revealed").textContent=m.hint[s.hints-1];$("#hint").textContent="Indice "+Math.min(s.hints+1,m.hint.length);$("#hint").disabled=s.hints>=m.hint.length};
+ const vid=$("#modal video"), audio=$("#modal audio");
+ if(vid&&audio){vid.onplay=()=>audio.pause();audio.onplay=()=>vid.pause()}
 }
-function logTests(){
- const m=data[station],s=state.missions[station], key=sig(s.conf);
- const t=s.results[key]||{};
- $("#testlog").innerHTML=m.tests.map((x,i)=>'<div><span class="'+(t[i]?.ok?'good':t[i]?'bad':'dim')+'">'+(t[i]?.ok?'✓ Conforme':t[i]?'✕ À revoir':'○ À tester')+'</span> · '+esc(x[0])+(t[i]?' <span class="dim">('+esc(t[i].rows.map(q=>q.value).join(' · '))+')</span>':'')+'</div>').join('');
- $("#cap").textContent=m.tests.every((_,j)=>t[j]?.ok)?"Tous les essais de ce montage sont conformes. Rédige ta trace.":"Vérifie chaque situation avec le même montage avant de valider.";
+function instrument(m,rows){
+ const f=fieldNotes[station],light=station===0||station===5, value=light?(rows&&rows[station===0?0:1]?.value):null;
+ if(!rows)return '<div class="instrument standby"><span aria-hidden="true">'+m.icon+'</span><div><b>Poste en attente</b><small>'+esc(f.action)+' pour voir le résultat.</small></div></div>';
+ return '<div class="instrument '+(light?(value==="allumée"?"lamp-on":"lamp-off"):"")+'"><span aria-hidden="true">'+(light?'◉':m.icon)+'</span><div><b>'+esc(rows[0].value)+'</b><small>'+esc(rows[0].name)+'</small></div></div>'+
+ '<div class="report">'+rows.map(q=>'<div class="metric"><span>'+esc(q.name)+'</span><strong class="'+(q.ok?'good':'bad')+'">'+esc(q.value)+'</strong><small>'+(q.ok?'✓ Conforme':'✕ À revoir')+' · '+esc(q.goal)+'</small></div>').join("")+'</div>';
 }
-function runExperiment(m,s){
- const rows=m.run(s.conf,chosen),ok=rows.every(r=>r.ok);const key=sig(s.conf);
+function configMarkup(m,s){
+ return m.vars.map((v,j)=>'<fieldset><legend>'+esc(v.label)+'</legend><div class="option-rack">'+v.values.map((label,k)=>'<button type="button" class="option" data-key="'+v.key+'" data-id="'+k+'" aria-pressed="'+(s.conf[v.key]===k)+'"><span class="terminal" aria-hidden="true">'+(j===0?'◆':'●')+'</span>'+esc(label)+'</button>').join("")+'</div></fieldset>').join("");
+}
+function progressMarkup(m,s){
+ const log=s.results[sig(s.conf)]||{};
+ return '<div class="case-pips" aria-label="Vérification du montage">'+m.tests.map((x,j)=>'<span class="'+(log[j]?.ok?'good':log[j]?'bad':'dim')+'" title="'+esc(x[0])+'">'+(log[j]?.ok?'✓':log[j]?'×':'○')+' '+esc(x[0])+'</span>').join("")+'</div>';
+}
+function render(focus=false){
+ const m=data[station],s=state.missions[station],f=fieldNotes[station],i=station;
+ const heading='<div class="benchhead"><div><p class="kicker">'+esc(m.tag)+' · POSTE '+(i+1)+'</p><h2 tabindex="-1">'+esc(m.title)+'</h2></div><button id="closeBench" aria-label="Quitter le poste" class="icon-close">✕</button></div>';
+ const label=step==="observe"?"1 / 4 · Observer":step==="prepare"?"2 / 4 · "+f.verb:step==="test"?"3 / 4 · Vérifier":step==="trace"?"4 / 4 · Justifier":"✓ Poste opérationnel";
+ let body="";
+ if(step==="observe"){
+  body='<div class="questline">'+esc(f.goal)+'</div><p>'+esc(f.first)+'</p>'+instrument(m,null);
+  if(i===0)body+='<div class="coach"><b>Repère</b> La batterie alimente. Le capteur informe. Pour couper l’énergie le jour, il faut un relais.</div>';
+  body+='<div class="row"><button id="observe" class="primary">▶ '+(i===0?'Observer la panne':f.action)+'</button><button id="prepare">Régler le poste</button></div>';
+ }else if(step==="prepare"){
+  body='<div class="questline">'+esc(f.goal)+'</div>'+
+  (i===0&&s.attempts.length<3?'<p class="coach">Commence par le trajet de l’énergie. Le relais doit être entre la batterie et les LED.</p>':'')+
+  '<div class="control-rack">'+configMarkup(m,s)+'</div>'+progressMarkup(m,s)+'<div class="row"><button id="goTest" class="primary">Choisir l’essai →</button></div>';
+ }else if(step==="test"){
+  const log=s.results[sig(s.conf)]||{}, remaining=m.tests.findIndex((_,j)=>!log[j]?.ok);
+  const predLabels=f.predict||["Conforme","Non conforme"];const showPrediction=!tutorial&&(prediction===null&&!activeRows&&!log[chosen]||prediction!==null&&!activeRows);
+  body='<div class="questline">'+esc(m.tests[chosen][0])+' <span>'+esc(m.tests[chosen][1])+'</span></div>';
+  body+='<div class="scenario-switch" aria-label="Situations d’essai">'+m.tests.map((x,j)=>'<button class="scenario" data-case="'+j+'" aria-pressed="'+(chosen===j)+'">'+(log[j]?.ok?'✓ ':'')+esc(x[0])+'</button>').join("")+'</div>';
+  if(showPrediction) body+='<div class="prediction"><span>Avant de lancer : que prévois-tu ?</span><div class="row">'+predLabels.map((s,j)=>'<button class="predict" data-pred="'+j+'" aria-pressed="'+(j===prediction)+'">'+esc(s)+'</button>').join("")+'</div></div>';
+  if(activeRows){
+   const ok=activeRows.every(q=>q.ok), firstBad=activeRows.findIndex(q=>!q.ok);
+   const comparison=prediction===null?"":(prediction===(f.result?f.result(activeRows):ok?0:1)?"Prévision confirmée. ":"Prévision différente du résultat. ");
+   body+=instrument(m,activeRows)+'<div class="coach '+(ok?'good':'bad')+'" role="status">'+esc(comparison+(ok?(remaining<0?'Ce montage passe tous les essais.':f.next):f.repair[Math.max(0,firstBad)%f.repair.length]))+'</div>';
+  }else body+=instrument(m,null);
+  body+='<div class="row"><button id="run" class="'+(!activeRows?'primary':'')+'" '+(showPrediction&&prediction===null?'disabled':'')+'>▶ '+esc(f.action)+'</button><button id="revise">⚙ Ajuster le montage</button>'+
+   (remaining<0?'<button id="evidence" class="primary">Garder le résultat →</button>':activeRows?.every(q=>q.ok)?'<button id="nextCase" class="primary">Essai suivant →</button>':'')+'</div>';
+  body+=progressMarkup(m,s);
+ }else if(step==="trace"){
+  const log=s.results[sig(s.conf)]||{};
+  body='<div class="questline">Garde une preuve de ta réparation.</div>'+
+   '<div class="trace-evidence">'+m.tests.map((q,j)=>'<div><b>'+esc(q[0])+'</b><span>'+esc((log[j]?.rows||[]).map(r=>r.value).join(" · "))+'</span></div>').join("")+'</div>'+
+   '<label for="trace">'+esc(m.trace)+'</label><textarea id="trace" maxlength="800" placeholder="'+esc(f.reason)+'">'+esc(s.reason)+'</textarea><p class="dim" id="validation" aria-live="polite"></p><div class="row"><button id="validate" class="primary">Remettre le poste en service</button><button id="revise">Revoir les réglages</button></div>';
+ }else{
+  body='<div class="restored"><div class="restored-icon">✓</div><b>Poste restauré</b><p>'+esc(count()===8?'Le port est opérationnel. À toi la régate !':'Prochaine réparation : '+data[next()].title+'.')+'</p></div>'+
+   '<div class="row">'+(count()<8?'<button id="next" class="primary">➜ Guider vers le prochain poste</button>':'<button id="playRace" class="primary">Partir en régate</button>')+
+   '<button id="revise">Rejouer les essais</button></div>';
+ }
+ $("#bench").innerHTML=heading+'<div class="bench-step">'+esc(label)+'</div><div class="bench-body">'+body+'</div>'+
+ '<div class="bench-foot"><span>Simulation · aucun point perdu en essayant</span><button id="bench-help">? Aide</button></div>';
+ $("#closeBench").onclick=()=>closeBench();
+ $("#bench-help").onclick=openHelp;
+ if($("#observe"))$("#observe").onclick=()=>{tutorial=true;step="test";chosen=0;prediction=null;doRun();render(true)};
+ if($("#prepare"))$("#prepare").onclick=()=>moveStep("prepare");
+ if($("#goTest"))$("#goTest").onclick=()=>{tutorial=false;const log=s.results[sig(s.conf)]||{};chosen=Math.max(0,m.tests.findIndex((_,j)=>!log[j]?.ok));prediction=null;activeRows=null;moveStep("test")};
+ $("#bench").querySelectorAll(".option").forEach(b=>b.onclick=()=>{
+  s.conf[b.dataset.key]=+b.dataset.id;store();
+  $("#bench").querySelectorAll('.option[data-key="'+b.dataset.key+'"]').forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
+  const old=$("#bench .case-pips");if(old)old.outerHTML=progressMarkup(m,s);
+ });
+ $("#bench").querySelectorAll(".scenario").forEach(b=>b.onclick=()=>{chosen=+b.dataset.case;prediction=null;activeRows=null;tutorial=false;render(false);$("#bench .scenario[data-case='"+chosen+"']").focus()});
+ $("#bench").querySelectorAll(".predict").forEach(b=>b.onclick=()=>{prediction=+b.dataset.pred;render(false);$("#run").focus()});
+ if($("#run"))$("#run").onclick=()=>{doRun();render(false);const target=$("#nextCase")||$("#evidence")||$("#revise");target?.focus()};
+ if($("#revise"))$("#revise").onclick=()=>{tutorial=false;moveStep("prepare")};
+ if($("#nextCase"))$("#nextCase").onclick=()=>{chosen=m.tests.findIndex((_,j)=>!s.results[sig(s.conf)]?.[j]?.ok);tutorial=false;prediction=null;activeRows=null;render(true)};
+ if($("#evidence"))$("#evidence").onclick=()=>moveStep("trace");
+ if($("#trace"))$("#trace").oninput=e=>{s.reason=e.target.value;store()};
+ if($("#validate"))$("#validate").onclick=()=>validate();
+ if($("#next"))$("#next").onclick=()=>guideTo(next());
+ if($("#playRace"))$("#playRace").onclick=()=>{closeBench(false);$("#reward").click()};
+ if(focus){$("#bench h2").focus({preventScroll:true});$("#bench").scrollTop=0;$("#bench .bench-body").scrollTop=0;}
+}
+function doRun(){
+ const m=data[station],s=state.missions[station],f=fieldNotes[station],key=scenarioKey();
+ const rows=m.run(s.conf,chosen),ok=rows.every(r=>r.ok);activeRows=rows;
  (s.results[key]??={})[chosen]={rows,ok};
- s.attempts.push({config:Object.fromEntries(m.vars.map(v=>[v.label,v.values[s.conf[v.key]]])),scenario:m.tests[chosen][0],observations:rows,ok});
+ const predLabels=f.predict||["Conforme","Non conforme"];
+ s.attempts.push({config:Object.fromEntries(m.vars.map(v=>[v.label,v.values[s.conf[v.key]]])),scenario:m.tests[chosen][0],prevision:prediction==null?null:predLabels[prediction],observations:rows,ok});
  if(s.attempts.length>30)s.attempts.shift();
- store();
- $("#result").innerHTML=rows.map(q=>'<div class="metric"><span>'+esc(q.name)+'</span><strong class="'+(q.ok?'good':'bad')+'">'+esc(q.value)+'</strong><small>'+(q.ok?'Conforme':'Non conforme')+' · attendu : '+esc(q.goal)+'</small></div>').join('');
- say(ok?"Essai conforme. Passe à la situation suivante.":"Essai non conforme. Compare le résultat et l’attendu, puis modifie un réglage.",ok?"good":"bad");
- logTests();
- window.portWorld?.signal(station,ok);
+ store();window.portWorld?.signal(station,ok,rows);
 }
-function validate(m,s){
- const here=$("#validation");
- const t=s.results[sig(s.conf)]||{};
- if(!m.tests.every((_,i)=>t[i]?.ok)){here.textContent="Il reste des situations à réussir avec les réglages actuels.";return}
- if(s.reason.trim().length<24){here.textContent="Ajoute une phrase expliquant ton choix à partir d’un essai (au moins 24 caractères).";$("#trace").focus();return}
+function validate(){
+ const m=data[station],s=state.missions[station],t=s.results[sig(s.conf)]||{};
+ if(!ready(m,s)){$("#validation").textContent="Il reste des essais à réussir avec ce montage.";return}
+ if(s.reason.trim().length<15){$("#validation").textContent="Cite une mesure ou un comportement observé pour justifier ton choix.";$("#trace").focus();return}
  s.done=true; s.accepted={configuration:Object.fromEntries(m.vars.map(v=>[v.label,v.values[s.conf[v.key]]])),evidence:m.tests.map((x,i)=>({situation:x[0],mesures:t[i].rows})),reason:s.reason.trim()};
- const i=station;
- const saved=store(); openStation(i,false);
- const msg=$("#validation");msg.textContent=i<7?'Atelier validé. Tu peux rejoindre « '+data[i+1].title+' ».':'Port remis en service. La régate des feux est débloquée.';
- if(!saved)msg.textContent+=" Ce navigateur ne mémorise pas la progression au rechargement. Exporte ton carnet.";
- msg.className="good"; window.portWorld?.signal(i,true);
- if(count()===8) $("#reward").focus({preventScroll:true});
+ if(!store())notice("Sauvegarde bloquée sur ce navigateur. Pense à exporter le carnet.");
+ moveStep("done");progress();window.portWorld?.signal(station,true);notice("Poste remis en service");
 }
 function download(){
  const out={jeu:"Archipel SI-CIT",version:2,note:"Essais simulés ; les justifications sont à relire. Aucune identité collectée.",ateliers:data.map((m,i)=>({titre:m.title,module:m.tag,valide:state.missions[i].done,indices:state.missions[i].hints,essais:state.missions[i].attempts,validation:state.missions[i].accepted??null})),meilleureRegate_s:state.raceBest};
@@ -227,19 +383,21 @@ function download(){
 }
 function modal(markup){$("#modal-content").innerHTML=markup;$("#modal").showModal()}
 $("#journal").onclick=()=>{modal("<h2>Carnet de bord</h2><p>Le carnet garde tes essais, les résultats conformes et ton explication, sur cet appareil.</p><ol>"+data.map((m,i)=>'<li>'+esc(m.title)+' : '+(state.missions[i].done?'validé':state.missions[i].attempts.length+' essai(s)')+'</li>').join("")+"</ol><button id='download' class='primary'>Exporter mon carnet</button>");$("#download").onclick=download};
-$("#help").onclick=()=>modal("<h2>Jouer à l’Archipel</h2><p>Le <b>plan de mission</b> indique toujours l’atelier suivant et permet de l’ouvrir sans se déplacer. Pour explorer en 3D, clique sur le port, puis utilise <b>ZQSD</b>, <b>WASD</b> ou les <b>flèches</b>. Les pastilles repèrent les ateliers ; clique pour les ouvrir.</p><p>Chaque atelier : lis le problème, règle, lance des essais, puis note ton raisonnement. Les indices ne retirent aucun point. Le jeu reste muet sauf si tu lances volontairement un média.</p><p>Tout est enregistré sur cet appareil. Sur un autre poste, exporte le carnet avant de quitter.</p>");
+$("#modal").addEventListener("close",()=>$("#modal").querySelectorAll("video,audio").forEach(x=>x.pause()));
+$("#interact").onclick=()=>{if(canOpen(nearby))openStation(nearby,true,{park:false})};
+$("#guide").onclick=()=>guideTo(next());
+$("#help").onclick=()=>modal("<h2>Commandes</h2><ul><li><b>Glisse avec la souris</b> pour tourner autour du rover ; molette pour zoomer.</li><li><b>ZQSD</b>, WASD ou flèches pour rouler.</li><li><b>E</b> ou le bouton à l’écran pour ouvrir un poste à proximité.</li><li><b>Échap</b> pour fermer un poste. Le plan du port sert de raccourci sans conduite.</li></ul><p>Le jeu reste muet sauf si tu lances volontairement un média.</p>");
 $("#reward").onclick=()=>{
  if(count()!==8||race)return;
- if(!window.portWorld?.startRace){modal("<h2>Régate des feux</h2><p>Le navigateur n’a pas activé la vue 3D. Ce mode demande WebGL ; le module d’apprentissage reste jouable.</p>");return}
- race=true; $("#bench").hidden=true; document.body.classList.add('race');$("#rewardHUD").hidden=false;progress();
- window.portWorld.startRace(); $("#world").scrollIntoView();$("#world").focus();
+ if(!window.portWorld?.startRace){modal("<h2>Régate des feux</h2><p>La régate demande la vue 3D. Le parcours d’apprentissage reste jouable.</p>");return}
+ if(station!==null)closeBench(false);
+ race=true;document.body.classList.add('race');$("#rewardHUD").hidden=false;progress();window.portWorld.startRace();$("#world").focus({preventScroll:true});
 };
-$("#quitReward").onclick=()=>{
- race=false;$("#rewardHUD").hidden=true;document.body.classList.remove('race');window.portWorld?.endRace();progress();$("#reward").focus()
-};
-$("#focusMap").onclick=()=>window.portWorld?.recenter();
-$("#immersion").onclick=()=>{const v=window.portWorld?.changeView();$("#immersion").setAttribute("aria-pressed",String(!!v));$("#immersion").textContent=v?"◈ Vue d’ensemble":"◉ Vue immersive";};
-window.portGame={openStation,canOpen,isDone:i=>state.missions[i].done,next,setSector:i=>$("#sector").textContent=i==null?"QUAI D’ARRIVÉE":positionNames[i],raceTick(n,elapsed,finished){$("#regate-count").textContent=finished?"Port franchi ! "+n+" / 8":n+" / 8 balises";$("#regate-time").textContent=elapsed.toFixed(1)+" s";if(finished){state.raceBest=state.raceBest==null?elapsed:Math.min(elapsed,state.raceBest);store();$("#regate-count").textContent+=" · record "+state.raceBest.toFixed(1)+" s"}}};
+$("#quitReward").onclick=()=>{race=false;$("#rewardHUD").hidden=true;document.body.classList.remove('race');window.portWorld?.endRace();progress();$("#reward").focus()};
+$("#focusMap").onclick=()=>{guided=null;window.portWorld?.recenter();updateHUD();$("#world").focus({preventScroll:true})};
+$("#immersion").onclick=()=>{const v=window.portWorld?.changeView();$("#immersion").setAttribute("aria-pressed",String(!!v));$("#immersion").textContent=v?"◈ Vue d’ensemble":"◉ Vue immersive";$("#world").focus({preventScroll:true})};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&station!==null&&!$("#modal").open){e.preventDefault();closeBench()}});
+window.portGame={openStation,canOpen,isDone:i=>state.missions[i].done,next,near:i=>{near(i);updateHUD()},guideInterrupted:()=>{guided=null;updateHUD()},notice,setSector:i=>$("#sector").textContent=i==null?"PLATEFORME CENTRALE":data[i].place.toUpperCase(),raceTick(n,elapsed,finished){$("#regate-count").textContent=finished?"Port franchi ! "+n+" / 8":n+" / 8 balises";$("#regate-time").textContent=elapsed.toFixed(1)+" s";if(finished){state.raceBest=state.raceBest==null?elapsed:Math.min(elapsed,state.raceBest);store();$("#regate-count").textContent+=" · record "+state.raceBest.toFixed(1)+" s"}}};
 progress();
 
 </script>
@@ -320,13 +478,50 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
  }
  const buttons=markerNodes.map((q,i)=>{
    const b=document.createElement('button');b.className='map-marker';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label',document.querySelectorAll('.station')[i].innerText.trim());b.tabIndex=-1;
-   b.onclick=()=>game.canOpen(i)&&game.openStation(i,true);
+   b.onclick=()=>game.canOpen(i)&&(nearby===i?game.openStation(i,true,{park:false}):game.openStation(i,true));
    $("#label-layer").appendChild(b);return b
  });
  const keys=new Set(), legal=new Set(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d','z','q']);
- canvas.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(legal.has(k)){e.preventDefault();keys.add(k)}});
- window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));canvas.addEventListener('blur',()=>keys.clear());
- let race=false,destination=null,active=-1,t0=0,cursor=0,done=false,angle=0;
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cameraRig={yaw:Math.atan2(24,31),pitch:0,zoom:1,pivot:null};
+ let race=false,destination=null,route=[],active=-1,t0=0,cursor=0,done=false;
+ let bench=false,nearby=null,pointer=null,fall=0,flash=0,colliders=[],grounds=[],bridges=[],guideActive=false;
+ let playerMeshes=[],poseReady=false;
+ const ownNotice=!$("#world-status");
+ const notice=$("#world-status")||document.createElement('span');
+ if(ownNotice){
+   notice.className='world-notice';notice.setAttribute('role','status');
+   Object.assign(notice.style,{position:'absolute',top:'1rem',left:'50%',transform:'translateX(-50%)',zIndex:'6',background:'#0f303b',color:'#f9edc9',padding:'.5rem .85rem',borderRadius:'.45rem',textAlign:'center',pointerEvents:'none'});
+   notice.hidden=true;canvas.parentElement.appendChild(notice);
+ }
+ let worldNotice='';
+ function showNotice(message){
+   if(message){
+     worldNotice=message;
+     if(!ownNotice&&game.notice)game.notice(message);else{notice.hidden=false;notice.textContent=message;}
+   }else if(worldNotice&&notice.textContent===worldNotice){
+     notice.textContent='';if(ownNotice)notice.hidden=true;
+   }
+   if(!message)worldNotice='';
+ }
+ function endGuide(notify){if(guideActive){guideActive=false;if(notify)game.guideInterrupted?.()}}
+ function stop(notify=true){keys.clear();destination=null;route=[];endGuide(notify);}
+ const changeNear=i=>{if(nearby!==i){nearby=i;game.near?.(i)}};
+ function tryInteract(){
+   if(!race&&!bench&&nearby!==null&&game.canOpen(nearby)){stop();game.openStation(nearby,true,{park:false});return true}
+   return false;
+ }
+ canvas.style.touchAction='none';canvas.style.cursor='grab';
+ canvas.addEventListener('keydown',e=>{
+   const k=e.key.toLowerCase();
+   if(k==='e'&&!e.repeat&&tryInteract()){e.preventDefault();return}
+   if(legal.has(k)&&!bench){e.preventDefault();keys.add(k)}
+ });
+ window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+ window.addEventListener('blur',()=>keys.clear());
+ canvas.addEventListener('blur',()=>keys.clear());
+ canvas.addEventListener('contextmenu',e=>e.preventDefault());
  const racePoints=Array.from({length:8},(_,i)=>{const a=Math.PI*2*i/8;return V(Math.sin(a)*31,-.98,Math.cos(a)*31)});
  const gates=[], beaconMat=mat('Balise active','#ffbd5b'), quiet=mat('Balise bleue','#47a9b5'),passed=mat('Balise passée','#b1e4bb');
  beaconMat.emissiveColor=color('#ca842c');quiet.emissiveColor=color('#22515d');passed.emissiveColor=color('#4e8d64');
@@ -338,38 +533,270 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
  }
  const boatPlaceholder=boat.getChildMeshes().slice();
  const opts={home:true,immersive:false};
- function refresh(){buttons.forEach((b,i)=>{b.classList.toggle('locked',!game.canOpen(i));b.classList.toggle('done',game.isDone(i));b.classList.toggle('current',i===game.next());b.disabled=!game.canOpen(i);})}
- function goTo(i){if(!race){active=i; const p=markerNodes[i].pos;const n=p.clone();n.y=0;rover.position.copyFrom(n);opts.home=false;destination=null;}}
- function signal(i,ok){const p=markerNodes[i].pos;const l=new B.PointLight('Retour d’essai',p.add(V(0,2.4,0)),scene);l.diffuse=ok?color('#97f5d0'):color('#ffd099');l.range=7;l.intensity=16;setTimeout(()=>l.dispose(),1300)}
- function startRace(){active=-1;race=true;done=false;cursor=0;t0=performance.now();keys.clear();destination=null;boat.position.copyFrom(V(-4,-.92,31));boat.rotation.y=Math.PI/2;rover.setEnabled(false);boat.setEnabled(true);gates.forEach(([g,f],i)=>{g.setEnabled(true);f.material=i===0?beaconMat:quiet});canvas.setAttribute('aria-label','Régate. Navigue avec les flèches ou clique sur la mer pour diriger ton canot vers les anneaux.')}
- function endRace(){race=false;boat.setEnabled(false);gates.forEach(([g])=>g.setEnabled(false));rover.setEnabled(true);destination=null;recenter();canvas.setAttribute('aria-label','Archipel 3D. Déplace-toi avec les flèches ou utilise les accès directs au plan de mission.')}
- function recenter(){opts.home=true;opts.immersive=false;$("#immersion").setAttribute("aria-pressed","false");$("#immersion").textContent="◉ Vue immersive";active=-1;rover.position.copyFrom(home);game.setSector(null)}
- function walkable(p){const d=new B.Vector2(p.x,p.z);if(d.length()<8.7)return true;return markerNodes.some(({pos:q})=>{
-   const dx=q.x,dz=q.z,L=dx*dx+dz*dz,t=Math.max(0,Math.min(1,(p.x*dx+p.z*dz)/L));
-   return Math.hypot(p.x-dx*t,p.z-dz*t)<2.05 || Math.hypot(p.x-q.x,p.z-q.z)<4.2
- })}
- canvas.addEventListener('pointerup',e=>{
+ const cabinetLamps=[];
+ const lampOff=mat('Voyant hors service','#2c4b50'),lampOn=mat('Voyant remis en service','#a6fcdc');
+ lampOn.emissiveColor=color('#32b58a');
+ const beaconOn=mat('Lentille du phare sous tension','#fff1b7');beaconOn.emissiveColor=color('#ffae47');
+ let lens=null, lensLight=null, lighthouseProbe=null, lighthouseTimer=0;
+ function installIndicators(fromBlender){
+   markerNodes.forEach(({pos:p},i)=>{
+     const l=Math.hypot(p.x,p.z),u=p.x/l,v=p.z/l, d=l+(fromBlender?2.7:0)-2;
+     const o=B.MeshBuilder.CreateSphere('Voyant atelier '+(i+1),{diameter:.23,segments:10},scene);
+     o.position=V(u*d+v*1.7,1.34,v*d-u*1.7);o.isPickable=false;
+     cabinetLamps.push(o);
+   });
+   const p=markerNodes[0].pos;
+   lens=B.MeshBuilder.CreateTorus('Lentille lumineuse du phare',{diameter:1.04,thickness:.105,tessellation:30},scene);
+   lens.position=fromBlender?V(2.54,3.54,21.38):V(p.x*1.15,2.0,p.z*1.15);
+   lens.material=beaconOn;lens.isPickable=false;
+   lensLight=new B.PointLight('Faisceau du phare',lens.position.clone(),scene);
+   lensLight.diffuse=color('#ffb961');lensLight.range=6;lensLight.intensity=2.1;
+   renderLamps();
+ }
+ function renderLamps(){
+   cabinetLamps.forEach((o,i)=>{o.material=game.isDone(i)?lampOn:lampOff});
+   const lit=lighthouseProbe??game.isDone(0);
+   lens?.setEnabled(lit);lensLight?.setEnabled(lit);
+ }
+ function refresh(){buttons.forEach((b,i)=>{b.classList.toggle('locked',!game.canOpen(i));b.classList.toggle('done',game.isDone(i));b.classList.toggle('current',i===game.next());b.disabled=!game.canOpen(i);});renderLamps()}
+ function teleport(p){fall=0;flash=0;showNotice('');playerMeshes.forEach(o=>o.visibility=1);rover.position.copyFrom(p);stop();changeNear(null);}
+ function goTo(i){if(!race&&markerNodes[i]){active=i;teleport(markerNodes[i].pos);opts.home=false;}}
+ function signal(i,ok,rows){
+   if(i===0){
+     clearTimeout(lighthouseTimer);
+     const reading=rows?.find(r=>r.label==='Lampe'||r.name==='Lampe')?.value??rows?.[0]?.value;
+     lighthouseProbe=reading==='allumée'?true:reading==='éteinte'?false:null;
+     renderLamps();
+     if(game.isDone(0)&&lighthouseProbe!==null){
+       lighthouseTimer=setTimeout(()=>{lighthouseProbe=null;renderLamps();},2300);
+     }
+   }
+   const p=markerNodes[i].pos;
+   const l=new B.PointLight('Retour d’essai',p.add(V(0,2.4,0)),scene);
+   l.diffuse=ok?color('#97f5d0'):color('#ffd099');l.range=7;l.intensity=16;setTimeout(()=>l.dispose(),1300);
+ }
+ function startRace(){active=-1;race=true;bench=false;done=false;cursor=0;t0=performance.now();stop();changeNear(null);showNotice('');boat.position.copyFrom(V(-4,-.92,31));boat.rotation.y=Math.PI/2;rover.setEnabled(false);boat.setEnabled(true);gates.forEach(([g,f],i)=>{g.setEnabled(true);f.material=i===0?beaconMat:quiet});canvas.setAttribute('aria-label','Régate. Navigue avec les flèches ou clique sur la mer pour diriger ton canot vers les anneaux. Glisse pour tourner la caméra.')}
+ function endRace(){race=false;bench=false;boat.setEnabled(false);gates.forEach(([g])=>g.setEnabled(false));rover.setEnabled(true);recenter();canvas.setAttribute('aria-label','Archipel 3D. Déplace-toi avec les flèches ou utilise les accès directs au plan de mission. Glisse pour tourner la caméra.')}
+ function recenter(){opts.home=true;opts.immersive=false;const el=$("#immersion");if(el){el.setAttribute("aria-pressed","false");el.textContent="◉ Vue immersive";}active=-1;teleport(home);cameraRig.yaw=Math.atan2(24,31);cameraRig.pitch=0;cameraRig.zoom=1;game.setSector(null)}
+ // Footprints come from the original Blender mesh proportions. Thin volumes
+ // keep real obstacles solid without turning decks, ramps or overhead roofs into walls.
+ const fixedAteliers=[
+   [[0,-20.56,2.05,.34],[-2.54,-21.38,.95,.95]],
+   [[14.65,-14.92,.56,.56],[13.31,-15.99,.91,.77]],
+   [[20.3,0,1.45,.53],[18.65,-1.3,.09,.09],[21.95,-1.3,.09,.09],[18.65,1.3,.09,.09],[21.95,1.3,.09,.09]],
+   [[15,15.1,.71,.71]],
+   [[0,20.05,2.02,1.60]],
+   [[-15.15,14.9,1.66,1.35]],
+   [[-20.05,0,1.31,.63],[-21.4,-1,.12,.12],[-18.7,-1,.12,.12],[-21.4,1,.12,.12],[-18.7,1,.12,.12]],
+   [[-14.82,-14.93,1.95,1.42]]
+ ];
+ function physicsGeometry(fromBlender){
+   colliders=[];bridges=[];grounds=[{x:0,z:0,r:fromBlender?6.6:9.5}];
+   const box=(x,z,hx,hz,a=0)=>colliders.push({x,z,hx,hz,c:Math.cos(a),s:Math.sin(a)});
+   const blenderBox=(x,y,hx,hy,a=0)=>box(-x,-y,hx,hy,a);
+   markerNodes.forEach(({pos:p},i)=>{
+     const l=Math.hypot(p.x,p.z),u=p.x/l,v=p.z/l,a=Math.atan2(v,u);
+     const centre=l+(fromBlender?2.7:0),cx=u*centre,cz=v*centre;
+     grounds.push({x:cx,z:cz,r:fromBlender?4.87:5});
+     const start=fromBlender?6.02:0,end=fromBlender?centre-4.39:l+1.6;
+     bridges.push({u,v,start,end,w:fromBlender?1.69:2.35});
+     if(!fromBlender){box(p.x*1.15,p.z*1.15,1.6,1.5);return}
+     const mid=(start+end)/2;
+     for(const side of [-1,1]){
+       box(u*mid-v*1.61*side,v*mid+u*1.61*side,(end-start)/2,.06,a);
+       box(cx-u*2.9-v*2.3*side,cz-v*2.9+u*2.3*side,.15,.15);
+     }
+     box(cx-u*2+v*1.7,cz-v*2-u*1.7,.32,.24,-a+Math.PI/2);
+     fixedAteliers[i].forEach(q=>blenderBox(...q));
+   });
+   if(fromBlender){
+     for(const bx of [-2.7,2.7])blenderBox(bx,3.8,.15,.15);
+     for(let i=0;i<8;i++){const a=i*Math.PI/4+.24;blenderBox(5.6*Math.cos(a),5.6*Math.sin(a),.15,.15)}
+   }
+   poseReady=true;
+ }
+ function walkable(p){
+   if(!poseReady)return Math.hypot(p.x,p.z)<6.6;
+   if(grounds.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<q.r+.09))return true;
+   return bridges.some(q=>{const along=p.x*q.u+p.z*q.v,side=-p.x*q.v+p.z*q.u;return along>=q.start-.06&&along<=q.end+.06&&Math.abs(side)<q.w;});
+ }
+ function slide(p,step){
+   let dx=step.x,dz=step.z;
+   // Project successive steps against oriented Blender footprints. A rounded
+   // rover radius leaves margin at corners; the tangential component slides.
+   for(let repeat=0;repeat<2;repeat++)for(const q of colliders){
+     const x=p.x+dx-q.x,z=p.z+dz-q.z,u=x*q.c+z*q.s,v=-x*q.s+z*q.c;
+     const a=q.hx+.30,b=q.hz+.30;
+     if(Math.abs(u)>=a||Math.abs(v)>=b)continue;
+     const oldX=p.x-q.x,oldZ=p.z-q.z;
+     const oldU=oldX*q.c+oldZ*q.s,oldV=-oldX*q.s+oldZ*q.c;
+     if(Math.abs(oldU)<a&&Math.abs(oldV)<b&&Math.min(a-Math.abs(u),b-Math.abs(v))<Math.min(a-Math.abs(oldU),b-Math.abs(oldV)))continue;
+     const du=a-Math.abs(u),dv=b-Math.abs(v);
+     if(du<dv){const f=(u>=0?1:-1)*du;dx+=q.c*f;dz+=q.s*f;}
+     else{const f=(v>=0?1:-1)*dv;dx-=q.s*f;dz+=q.c*f;}
+   }
+   return V(dx,0,dz);
+ }
+ function clearFoot(p){
+   if(!walkable(p))return false;
+   for(const q of colliders){
+     const x=p.x-q.x,z=p.z-q.z;
+     if(Math.abs(x*q.c+z*q.s)<q.hx+.34&&Math.abs(-x*q.s+z*q.c)<q.hz+.34)return false;
+   }
+   return true;
+ }
+ function clearLine(a,b){
+   const d=Math.hypot(a.x-b.x,a.z-b.z),steps=Math.ceil(d/.22);
+   for(let j=1;j<=steps;j++){const f=j/steps;if(!clearFoot({x:a.x+(b.x-a.x)*f,z:a.z+(b.z-a.z)*f}))return false;}
+   return true;
+ }
+ // Deterministic path over a small planar navigation grid. This powers the
+ // accessible guidance control only; the player's ordinary steering is free.
+ function navigationPath(start,end){
+   if(clearLine(start,end))return [end.clone()];
+   const size=.53, L=49;
+   const node=(i,j)=>({x:i*size,z:j*size,i,j,id:i+(j+100)*201});
+   const nearPoints=p=>{
+     const i0=Math.round(p.x/size),j0=Math.round(p.z/size),nodes=[];
+     for(let i=i0-2;i<=i0+2;i++)for(let j=j0-2;j<=j0+2;j++){
+       const n=node(i,j), d=Math.hypot(n.x-p.x,n.z-p.z);
+       if(d<1.46&&clearFoot(n)&&clearLine(p,n))nodes.push({n,d});
+     }
+     return nodes.sort((a,b)=>a.d-b.d).map(({n})=>n);
+   };
+   const starts=nearPoints(start), ends=nearPoints(end);
+   if(!starts.length||!ends.length)return [];
+   const goals=new Set(ends.map(n=>n.id)),best=new Map(),heap=[];
+   function push(n){
+     let i=heap.length;heap.push(n);
+     while(i){const j=(i-1)>>1;if(heap[j].f<=n.f)break;heap[i]=heap[j];i=j}
+     heap[i]=n;
+   }
+   function pop(){
+     const first=heap[0],last=heap.pop();
+     if(heap.length){let i=0;
+       while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&heap[j+1].f<heap[j].f)j++;if(last.f<=heap[j].f)break;heap[i]=heap[j];i=j}
+       heap[i]=last;
+     }
+     return first;
+   }
+   const score=n=>Math.hypot(n.x-end.x,n.z-end.z);
+   starts.forEach(n=>{n.g=Math.hypot(n.x-start.x,n.z-start.z);n.f=n.g+score(n);best.set(n.id,n.g);push(n)});
+   const moves=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+   while(heap.length){
+     const here=pop();
+     if(here.g!==best.get(here.id))continue;
+     if(goals.has(here.id)&&clearLine(here,end)){
+       const raw=[end],out=[];let p=here;
+       while(p){raw.unshift(p);p=p.prev}
+       let base=start,j=0;
+       while(j<raw.length){let k=j;while(k+1<raw.length&&clearLine(base,raw[k+1]))k++;const next=raw[k];out.push(V(next.x,0,next.z));base=next;j=k+1;}
+       return out;
+     }
+     for(const [di,dj] of moves){
+       const i=here.i+di,j=here.j+dj;
+       if(Math.abs(i)>L||Math.abs(j)>L)continue;
+       const next=node(i,j),g=here.g+size*(di&&dj?Math.SQRT2:1);
+       if(g>=(best.get(next.id)??Infinity)||!clearLine(here,next))continue;
+       next.g=g;next.f=g+score(next);next.prev=here;best.set(next.id,g);push(next)
+     }
+   }
+   return [];
+ }
+ function moveToStation(i){
+   if(race||!poseReady||!markerNodes[i]||!game.canOpen(i)){game.guideInterrupted?.();return false;}
+   if(fall)teleport(home);
+   stop(false);opts.home=false;
+   route=navigationPath(rover.position,markerNodes[i].pos);
+   if(!route.length){showNotice('Rejoins une passerelle ou utilise l’accès direct depuis le plan.');setTimeout(()=>{if(!fall&&!flash)showNotice('')},3700);game.guideInterrupted?.();return false;}
+   guideActive=true;destination=route.shift();return true;
+ }
+ function pickGround(e){
+   if(guideActive){destination=null;route=[];endGuide(true)}
    const r=canvas.getBoundingClientRect();
    const ray=scene.createPickingRay(e.clientX-r.left,e.clientY-r.top,B.Matrix.Identity(),camera);
-   const y=race?-.92:0, u=(y-ray.origin.y)/ray.direction.y;
-   if(u>0){const p=ray.origin.add(ray.direction.scale(u));if(race?Math.hypot(p.x,p.z)>23&&Math.hypot(p.x,p.z)<62:walkable(p)){destination=p;opts.home=false}}
+   const y=race?-.92:0,u=(y-ray.origin.y)/ray.direction.y;
+   if(u<=0||!Number.isFinite(u))return;
+   const p=ray.origin.add(ray.direction.scale(u));
+   if(race?Math.hypot(p.x,p.z)>23&&Math.hypot(p.x,p.z)<62:walkable(p)){
+     route=[];destination=p;opts.home=false;
+   }
+ }
+ canvas.addEventListener('pointerdown',e=>{
+   if(bench||pointer||!(e.button===0||e.button===2))return;
+   canvas.focus({preventScroll:true});
+   pointer={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,drag:false,button:e.button};
+   try{canvas.setPointerCapture(e.pointerId)}catch{}
  });
- window.portWorld={goTo,signal,recenter,refresh,startRace,endRace,changeView(){opts.immersive=!opts.immersive;opts.home=!opts.immersive;return opts.immersive}};refresh();
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ canvas.addEventListener('pointermove',e=>{
+   if(!pointer||pointer.id!==e.pointerId)return;
+   if(!pointer.drag&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>4){pointer.drag=true;canvas.style.cursor='grabbing';}
+   if(pointer.drag){
+     e.preventDefault();
+     cameraRig.yaw-=(e.clientX-pointer.lastX)*.0085;
+     cameraRig.pitch=clamp(cameraRig.pitch+(e.clientY-pointer.lastY)*.005,-.55,.47);
+   }
+   pointer.lastX=e.clientX;pointer.lastY=e.clientY;
+ });
+ function finishPointer(e,cancel=false){
+   if(!pointer||pointer.id!==e.pointerId)return;
+   const saved=pointer;pointer=null;canvas.style.cursor='grab';
+   if(!cancel&&!saved.drag&&saved.button===0&&!bench&&!fall)pickGround(e);
+ }
+ canvas.addEventListener('pointerup',e=>finishPointer(e));
+ canvas.addEventListener('pointercancel',e=>finishPointer(e,true));
+ canvas.addEventListener('lostpointercapture',e=>finishPointer(e,true));
+ canvas.addEventListener('wheel',e=>{
+   if(bench)return;
+   e.preventDefault();
+   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?160:1);
+   cameraRig.zoom=clamp(cameraRig.zoom*Math.exp(delta*.0015),.44,2.15);
+ },{passive:false});
+ window.portWorld={goTo,signal,recenter,refresh,startRace,endRace,moveToStation,onBench(open){
+   bench=!!open;stop();if(pointer){try{canvas.releasePointerCapture(pointer.id)}catch{}pointer=null;canvas.style.cursor='grab'}
+ },changeView(){opts.immersive=!opts.immersive;opts.home=!opts.immersive;cameraRig.zoom=1;return opts.immersive}};refresh();
  engine.runRenderLoop(()=>{
    const dt=Math.min(.06,engine.getDeltaTime()/1000),time=performance.now()/1000;
    waterMat.setFloat('clock',reduced?0:time);waterMat.setVector3('eye',camera.position);
    const obj=race?boat:rover;
    const move=V(0,0,0);
-   if(keys.has('z')||keys.has('w')||keys.has('arrowup')){move.z-=.78;move.x-=.62}
-   if(keys.has('s')||keys.has('arrowdown')){move.z+=.78;move.x+=.62}
-   if(keys.has('d')||keys.has('arrowright')){move.x+=.78;move.z-=.62}
-   if(keys.has('q')||keys.has('a')||keys.has('arrowleft')){move.x-=.78;move.z+=.62}
-   if(move.lengthSquared()>.01){destination=null;opts.home=false}
-   if(destination){move.copyFrom(destination.subtract(obj.position));move.y=0;if(move.length()<.32){move.set(0,0,0);destination=null}}
-   if(move.lengthSquared()>.01&&(!race||!done)){
-     const step=move.normalize().scale(dt*(race?10.6:5.7)),p=obj.position.add(step);
-     if(race?Math.hypot(p.x,p.z)>23.5&&Math.hypot(p.x,p.z)<58:walkable(p)){obj.position.copyFrom(p);const target=Math.atan2(step.x,step.z);const turn=Math.atan2(Math.sin(target-obj.rotation.y),Math.cos(target-obj.rotation.y));obj.rotation.y+=turn*.22}
+   if(!bench&&!fall){
+     const fx=-Math.sin(cameraRig.yaw),fz=-Math.cos(cameraRig.yaw);
+     const forwards=+(['z','w','arrowup'].some(k=>keys.has(k)))-+(['s','arrowdown'].some(k=>keys.has(k)));
+     const sideways=+(['d','arrowright'].some(k=>keys.has(k)))-+(['q','a','arrowleft'].some(k=>keys.has(k)));
+     move.set(fx*forwards-fz*sideways,0,fz*forwards+fx*sideways);
+     if(move.lengthSquared()>.01){destination=null;route=[];endGuide(true);opts.home=false}
+     if(destination){
+       move.copyFrom(destination.subtract(obj.position));move.y=0;
+       if(move.length()<(route.length ? .16 : .30)){move.set(0,0,0);destination=route.shift()||null;if(!destination)endGuide(false)}
+     }
+     if(move.lengthSquared()>.01&&(!race||!done)){
+       const distance=move.length(), intended=move.scale(Math.min(distance,dt*(race?10.6:5.7))/distance);
+       const step=race?intended:slide(obj.position,intended),p=obj.position.add(step);
+       if(race?Math.hypot(p.x,p.z)>23.5&&Math.hypot(p.x,p.z)<58:poseReady){
+         obj.position.copyFrom(p);
+         if(step.lengthSquared()>.001){const target=Math.atan2(step.x,step.z);const turn=Math.atan2(Math.sin(target-obj.rotation.y),Math.cos(target-obj.rotation.y));obj.rotation.y+=turn*.22}
+         if(!race&&!walkable(p)&&!flash){fall=.0001;stop();changeNear(null);showNotice('À l’eau ! Retour au quai…');}
+       }
+     }
+   }
+   if(!race&&fall){
+     fall+=dt;
+     rover.position.y=reduced?-1.48:-Math.min(1.7,5.4*fall*fall);
+     if(fall>.64){teleport(home);opts.home=false;flash=1.1;showNotice('Rover de retour au quai central.');}
+   }
+   if(!race&&flash){
+     flash=Math.max(0,flash-dt);
+     const pulse=flash>0?(reduced ? .65 : .40+.58*Math.pow(.5+.5*Math.cos(flash*15),2)):1;
+     playerMeshes.forEach(o=>o.visibility=pulse);
+     if(!flash)showNotice('');
+     // Spawn recovery protects only the shader / animation, not movement.
+     if(!walkable(rover.position)){flash=0;playerMeshes.forEach(o=>o.visibility=1);fall=.0001;stop();showNotice('À l’eau ! Retour au quai…');}
+   }
+   if(!race&&!fall&&!bench){
+     let best=null, dist=2.45;
+     markerNodes.forEach(({pos},i)=>{const d=Math.hypot(rover.position.x-pos.x,rover.position.z-pos.z);if(d<dist){best=i;dist=d;}});
+     changeNear(best);
    }
    if(race){
      const n=racePoints[cursor];
@@ -378,13 +805,15 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
      if(!reduced)boat.position.y=-.92+Math.sin(time*2.7)*.065;
    }
    const ratio=canvas.clientWidth/(canvas.clientHeight||1), portrait=ratio<1.12;
-   const range=race?1.0:opts.home?(portrait?1.75:1.12):.53;
-   const pivot=opts.home&&!race?V(0,0,0):obj.position.clone();pivot.y=0;
-   const desired=pivot.add(opts.immersive&&!race?V(7,4.7,9):V(24*range,34*range,31*range));
-   camera.position=B.Vector3.Lerp(camera.position,desired,reduced?1:Math.min(1,dt*4.3));
-   if(!camera._portPivot)camera._portPivot=pivot;
-   camera._portPivot=B.Vector3.Lerp(camera._portPivot,pivot,reduced?1:Math.min(1,dt*4.8));
-   camera.setTarget(camera._portPivot);
+   const pivot=opts.home&&!race?V(0,0,0):obj.position.clone();pivot.y=opts.immersive ? .55 : 0;
+   const base=opts.immersive&&!race?{e:.43,l:12}:{e:.71,l:race?52:opts.home?(portrait?86:57):28};
+   const elevation=clamp(base.e+cameraRig.pitch,.17,1.27), range=base.l*cameraRig.zoom;
+   const horizontal=Math.cos(elevation)*range;
+   const desired=pivot.add(V(Math.sin(cameraRig.yaw)*horizontal,Math.sin(elevation)*range,Math.cos(cameraRig.yaw)*horizontal));
+   const blend=reduced?1:1-Math.exp(-dt*12);
+   camera.position=B.Vector3.Lerp(camera.position,desired,blend);
+   cameraRig.pivot=cameraRig.pivot?B.Vector3.Lerp(cameraRig.pivot,pivot,blend):pivot;
+   camera.setTarget(cameraRig.pivot);
    scene.render();
    if(!race&&(painter++%2===0)){
      const w=engine.getRenderWidth(),h=engine.getRenderHeight(),viewport=camera.viewport.toGlobal(w,h);
@@ -400,12 +829,12 @@ function _BabylonUMDDynamicImportUnsupported(){return Promise.reject(new Error("
    const spawn=scene.getTransformNodeByName("spawn")||scene.getMeshByName("spawn");
    if(spawn){spawn.computeWorldMatrix(true);home=spawn.getAbsolutePosition().clone();home.y=0;rover.position.copyFrom(home)}
    m.meshes.slice(1).forEach(o=>{o.receiveShadows=true;o.isPickable=false;const y=o.getBoundingInfo()?.boundingBox?.extendSizeWorld?.y||0;if(y>.27&&o.getTotalVertices()<45000)shadow.addShadowCaster(o,false)});
-   canvas.dataset.scene="blender";
- }catch(e){fallback();canvas.dataset.scene="fallback";console.error("Décor Blender non chargé",e)}
+   physicsGeometry(true);installIndicators(true);canvas.dataset.scene="blender";
+ }catch(e){fallback();physicsGeometry(false);installIndicators(false);canvas.dataset.scene="fallback";console.error("Décor Blender non chargé",e)}
  loading.hidden=true;
  try{
-  const a=await importGLB("rover.glb",scene);a.meshes[0].parent=rover;a.meshes.slice(1).forEach(o=>{o.isPickable=false});
- }catch{piece('Rover',{y:.34,w:.72,h:.55,d:1.05},yellow,rover);piece('Capteur',{y:.70,w:.24,h:.20,d:.32},dark,rover)}
+  const a=await importGLB("rover.glb",scene);a.meshes[0].parent=rover;playerMeshes=a.meshes.slice(1);playerMeshes.forEach(o=>{o.isPickable=false});
+ }catch{piece('Rover',{y:.34,w:.72,h:.55,d:1.05},yellow,rover);piece('Capteur',{y:.70,w:.24,h:.20,d:.32},dark,rover);playerMeshes=rover.getChildMeshes().filter(o=>o!==track)}
  try{const a=await importGLB("canot.glb",scene);a.meshes[0].parent=boat;a.meshes.slice(1).forEach(o=>{o.isPickable=false});boatPlaceholder.forEach(o=>o.setEnabled(false))}catch{}
 })().catch(err=>console.error(err));
 

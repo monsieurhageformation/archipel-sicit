@@ -71,3 +71,25 @@ L’archive originale n’est pas incorporée au projet.
 Décor, matériaux, écrans d’atelier, illustrations et capsules originaux. Les annonces
 de licence du moteur sont dans `site/assets/vendor/`, les détails des médias dans
 `site/assets/media/CREDITS.txt`. Aucun compte ou fichier interne d’établissement.
+
+## Version 2 : la réparation se joue sur place
+
+Glisser la souris fait tourner la vue autour du rover ; la molette change la
+distance. Le déplacement suit la caméra. Le rover bute contre le décor et revient
+sur la plateforme centrale s’il tombe à l’eau. La touche **E** ouvre un poste proche ;
+le plan reste un accès direct pour les élèves qui ne souhaitent pas piloter.
+
+Les consignes essentielles sont présentées dans le poste, une étape à la fois :
+observer, régler, prédire et mesurer, puis garder une preuve. Un essai raté
+indique le critère à revoir. Les détails et les médias restent facultatifs.
+Au phare, la première panne est montrée avec un repère de câblage. Dans l’atelier
+d’énergie, une nuit de neuf heures et une faible charge testent la robustesse du
+montage. Dans l’atelier d’algorithmique, la règle est réessayée avec un seuil recalibré.
+
+Repères de conception : [découverte guidée (Alfieri et al.)](https://doi.org/10.1037/a0021017),
+[segmentation multimédia (Rey et al.)](https://doi.org/10.1007/s10648-018-9456-4),
+[feedback explicite (Wisniewski et al.)](https://doi.org/10.3389/fpsyg.2019.03087),
+[conception des jeux éducatifs (Clark et al.)](https://doi.org/10.3102/0034654315582065).
+Ces travaux aident à concevoir le jeu, pas à établir son efficacité dans cette
+classe. Pour un essai en classe, observer : le premier réglage autonome, la
+révision après un échec et la justification individuelle sur une variante nouvelle.
