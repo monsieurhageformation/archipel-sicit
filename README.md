@@ -122,3 +122,8 @@ configuration qui sera réellement testée. Un mauvais support ne change pas le
 montage. On peut également choisir une pièce, puis sélectionner son support
 au clavier ou au toucher. Le carnet garde la liste des assemblages essayés.
 Les activités de classement conceptuel et les QCM restent distincts.
+
+### Version 3.2 : icône du jeu
+
+Le phare doré sur fond bleu nuit sert d’icône d’onglet et de repère dans l’en-tête.
+Le SVG est intégré à la page autonome pour fonctionner sans connexion.
